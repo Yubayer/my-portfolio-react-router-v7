@@ -1,0 +1,93 @@
+/* FILE: components/ConfirmDialog/ConfirmDialog.css */
+
+/* ── Overlay ────────────────────────────────────────────────── */
+.dialog-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 9, 18, 0.75);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9000;
+    padding: 20px;
+    animation: pui-fade-in var(--t-normal) var(--ease-out);
+}
+
+/* ── Box ────────────────────────────────────────────────────── */
+.dialog-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-default);
+    border-radius: var(--r-xl);
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    animation: pui-dialog-in var(--t-slow) var(--ease-spring);
+    overflow: hidden;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.dialog__head {
+    padding: 22px 22px 0;
+}
+
+/* Variant icon circle */
+.dialog__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--r-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+}
+
+.dialog__icon--danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.dialog__icon--warning {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.dialog__icon--info {
+    background: var(--info-bg);
+    color: var(--info);
+}
+
+.dialog__icon--success {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.dialog__title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.dialog__message {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+}
+
+/* ── Optional custom body slot ────────────────────────────── */
+.dialog__body {
+    padding: 14px 22px 22px;
+}
+
+/* ── Footer / action row ───────────────────────────────────── */
+.dialog__foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 22px;
+    border-top: 1px solid var(--border-subtle);
+    background: rgba(0, 0, 0, 0.15);
+}

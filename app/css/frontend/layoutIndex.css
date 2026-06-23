@@ -1,0 +1,186 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   layouts/frontend/layout.css
+   Shell-only styles — wrapper, main content area, container utility,
+   and scroll-reveal animation helpers.
+
+   Header styles → app/css/frontend/header.css
+   Footer styles → app/css/frontend/footer.css
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Shell — outermost wrapper
+───────────────────────────────────────────────────────────────────────────── */
+
+.fe-shell {
+    min-height: 100vh;
+    background: #080810;
+    color: #e4e4e8;
+    display: flex;
+    flex-direction: column;
+    font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Main content area
+   padding-top = header height so content is never hidden behind it.
+───────────────────────────────────────────────────────────────────────────── */
+
+.fe-main {
+    flex: 1;
+    padding-top: 72px;
+    /* matches --hdr-h in header.css */
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Container utility — max-width 1200px, centred, fluid padding
+   ─────────────────────────────────────────────────────────────
+   Usage:
+     <section>
+       <div className="fe-container">
+         page content here
+       </div>
+     </section>
+
+   Full-bleed backgrounds (hero gradient, coloured sections) go on the
+   <section>; readable text content goes inside .fe-container.
+
+   Variants:
+     fe-container--sm   → 768px  (blog posts, forms)
+     fe-container--md   → 960px  (narrow landing sections)
+     fe-container--lg   → 1200px (default, most pages)
+     fe-container--xl   → 1400px (wide grids, portfolios)
+     fe-container--full → 100%   (edge-to-edge, no max-width)
+───────────────────────────────────────────────────────────────────────────── */
+
+.fe-container {
+    width: 100%;
+    max-width: 1200px;
+    /* standard readable width */
+    margin-inline: auto;
+    /* horizontal centre */
+    padding-inline: clamp(1.25rem, 5vw, 3rem);
+    /* fluid side padding */
+}
+
+.fe-container--sm {
+    max-width: 768px;
+}
+
+.fe-container--md {
+    max-width: 960px;
+}
+
+.fe-container--lg {
+    max-width: 1200px;
+}
+
+/* same as default */
+.fe-container--xl {
+    max-width: 1400px;
+}
+
+.fe-container--full {
+    max-width: none;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Section spacing utility
+   ─────────────────────────────
+   Usage:
+     <section className="fe-section">...</section>
+     <section className="fe-section fe-section--lg">...</section>
+───────────────────────────────────────────────────────────────────────────── */
+
+.fe-section {
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+.fe-section--sm {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.fe-section--lg {
+    padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Scroll-reveal animation utilities
+   ─────────────────────────────────
+   Usage:
+     <section className="reveal">...</section>
+     <div className="reveal reveal-delay-2">...</div>
+     <div className="reveal-left reveal-delay-1">...</div>
+
+   useScrollReveal() in the layout adds .revealed when the element
+   enters the viewport, triggering the CSS transition.
+───────────────────────────────────────────────────────────────────────────── */
+
+/* Fade up (default) */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fade from left */
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-28px);
+    transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fade from right */
+.reveal-right {
+    opacity: 0;
+    transform: translateX(28px);
+    transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scale in */
+.reveal-scale {
+    opacity: 0;
+    transform: scale(0.93);
+    transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Active state — added by JS */
+.reveal.revealed,
+.reveal-left.revealed,
+.reveal-right.revealed,
+.reveal-scale.revealed {
+    opacity: 1;
+    transform: none;
+}
+
+/* Stagger delay modifiers */
+.reveal-delay-1 {
+    transition-delay: 0.08s;
+}
+
+.reveal-delay-2 {
+    transition-delay: 0.16s;
+}
+
+.reveal-delay-3 {
+    transition-delay: 0.24s;
+}
+
+.reveal-delay-4 {
+    transition-delay: 0.32s;
+}
+
+.reveal-delay-5 {
+    transition-delay: 0.40s;
+}
+
+.reveal-delay-6 {
+    transition-delay: 0.48s;
+}

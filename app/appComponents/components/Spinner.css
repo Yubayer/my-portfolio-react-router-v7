@@ -1,0 +1,143 @@
+/* FILE: components/Spinner/Spinner.css */
+
+/* ── Ring spinner ────────────────────────────────────────────── */
+.spinner {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.spinner__ring {
+    border-radius: 50%;
+    border-style: solid;
+    animation: pui-spin 0.65s linear infinite;
+    flex-shrink: 0;
+}
+
+/* Sizes */
+.spinner--xs .spinner__ring {
+    width: 14px;
+    height: 14px;
+    border-width: 2px;
+}
+
+.spinner--sm .spinner__ring {
+    width: 20px;
+    height: 20px;
+    border-width: 2.5px;
+}
+
+.spinner--md .spinner__ring {
+    width: 32px;
+    height: 32px;
+    border-width: 3px;
+}
+
+.spinner--lg .spinner__ring {
+    width: 44px;
+    height: 44px;
+    border-width: 3.5px;
+}
+
+.spinner--xl .spinner__ring {
+    width: 56px;
+    height: 56px;
+    border-width: 4px;
+}
+
+/* Variants */
+.spinner--accent .spinner__ring {
+    border-color: var(--gold-glow);
+    border-top-color: var(--gold-light);
+    box-shadow: 0 0 24px var(--gold-glow);
+}
+
+.spinner--white .spinner__ring {
+    border-color: rgba(255, 255, 255, 0.15);
+    border-top-color: #fff;
+}
+
+.spinner--danger .spinner__ring {
+    border-color: rgba(248, 113, 113, 0.15);
+    border-top-color: var(--danger);
+}
+
+.spinner--success .spinner__ring {
+    border-color: rgba(74, 222, 128, 0.15);
+    border-top-color: var(--success);
+}
+
+.spinner--info .spinner__ring {
+    border-color: rgba(96, 165, 250, 0.15);
+    border-top-color: var(--info);
+}
+
+.spinner--muted .spinner__ring {
+    border-color: rgba(139, 134, 127, 0.18);
+    border-top-color: var(--text-secondary);
+}
+
+.spinner__label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ── Dots variant ────────────────────────────────────────────── */
+.spinner-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.spinner-dots__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: dots-bounce 0.8s ease infinite;
+    box-shadow: 0 0 12px rgba(212, 168, 67, 0.3);
+}
+
+.spinner-dots__dot:nth-child(2) {
+    animation-delay: 0.14s;
+}
+
+.spinner-dots__dot:nth-child(3) {
+    animation-delay: 0.28s;
+}
+
+@keyframes dots-bounce {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: translateY(-10px);
+        opacity: 1;
+    }
+}
+
+/* ── Pulse variant ────────────────────────────────────────────── */
+.spinner-pulse {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gold-glow);
+    animation: pui-pulse 1.5s ease infinite;
+    box-shadow: 0 0 20px var(--gold-glow);
+}
+
+.spinner-pulse--sm {
+    width: 20px;
+    height: 20px;
+}
+
+.spinner-pulse--lg {
+    width: 48px;
+    height: 48px;
+}

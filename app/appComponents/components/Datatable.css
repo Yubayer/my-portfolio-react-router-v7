@@ -1,0 +1,306 @@
+/* FILE: components/DataTable/DataTable.css */
+
+/* ── Wrapper ────────────────────────────────────────────────── */
+.pui-table-wrap {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+}
+
+/* Horizontal scroll container */
+.pui-table-scroll {
+    overflow-x: auto;
+}
+
+/* ── Table element ──────────────────────────────────────────── */
+.pui-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.pui-table thead tr {
+    background: var(--bg-elevated);
+}
+
+.pui-table th {
+    padding: 11px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Sortable column header */
+.pui-table th.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.pui-table th.sortable:hover {
+    color: var(--text-primary);
+}
+
+.pui-th-inner {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pui-sort-icon {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    opacity: 0.35;
+    transition: opacity var(--motion-fast) ease;
+}
+
+.pui-table th.sortable:hover .pui-sort-icon,
+.pui-table th.sort-asc .pui-sort-icon,
+.pui-table th.sort-desc .pui-sort-icon {
+    opacity: 1;
+}
+
+.pui-table th.sort-asc .pui-sort-icon .sort-up {
+    color: var(--accent);
+}
+
+.pui-table th.sort-desc .pui-sort-icon .sort-down {
+    color: var(--accent);
+}
+
+/* Checkbox header cell */
+.pui-table th.th-check {
+    width: 40px;
+    padding: 11px 14px;
+}
+
+/* ── Rows ───────────────────────────────────────────────────── */
+.pui-table tbody tr {
+    border-bottom: 1px solid var(--border-subtle);
+    transition: background var(--motion-fast) ease;
+}
+
+.pui-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.pui-table tbody tr:hover {
+    background: var(--bg-elevated);
+}
+
+.pui-table tbody tr.row--selected {
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.pui-table td {
+    padding: 12px 16px;
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+.pui-table td.td-check {
+    width: 40px;
+    padding: 12px 14px;
+}
+
+/* Cell modifiers */
+.cell-muted {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.cell-mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.cell-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+/* ── Empty state ─────────────────────────────────────────────── */
+.pui-table-empty {
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ── Custom checkbox ─────────────────────────────────────────── */
+.pui-check {
+    width: 16px;
+    height: 16px;
+    appearance: none;
+    border: 1.5px solid var(--border-default);
+    border-radius: var(--r-xs);
+    background: var(--bg-input);
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: background var(--motion-fast) ease,
+        border-color var(--motion-fast) ease;
+}
+
+.pui-check:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.pui-check:checked::after {
+    content: "";
+    position: absolute;
+    inset: 3px 3px 3px 3px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l3 3 5-6' stroke='%23000' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.pui-check:indeterminate {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.pui-check:indeterminate::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 3px;
+    right: 3px;
+    height: 2px;
+    background: #000;
+    border-radius: 1px;
+}
+
+/* ── Toolbar (search + slot) ─────────────────────────────────── */
+.pui-table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    flex-wrap: wrap;
+}
+
+/* Search input wrapper */
+.pui-table-search {
+    position: relative;
+    flex: 1;
+    min-width: 180px;
+    max-width: 340px;
+}
+
+.pui-table-search__icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-disabled);
+    display: flex;
+    pointer-events: none;
+}
+
+.pui-table-search__input {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-md);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 13px;
+    padding: 8px 12px 8px 34px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color var(--motion-fast) ease,
+        box-shadow var(--motion-fast) ease;
+}
+
+.pui-table-search__input::placeholder {
+    color: var(--text-disabled);
+}
+
+.pui-table-search__input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-muted);
+}
+
+/* Clear button inside search */
+.pui-table-search__clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: var(--r-xs);
+    transition: color var(--motion-fast) ease;
+}
+
+.pui-table-search__clear:hover {
+    color: var(--text-primary);
+}
+
+/* Right slot in toolbar (extra buttons / filters) */
+.pui-table-toolbar__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Result count label */
+.pui-table-result-count {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* ── Footer (pagination) ─────────────────────────────────────── */
+.pui-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    flex-wrap: wrap;
+}
+
+/* ── BulkActionBar ───────────────────────────────────────────── */
+.pui-bulk-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg-elevated));
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+    animation: pui-fade-in var(--motion-fast) ease;
+}
+
+.pui-bulk-bar__count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.pui-bulk-bar__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}

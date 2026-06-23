@@ -1,0 +1,551 @@
+/* FILE: components/Typography.css */
+/* ════════════════════════════════════════════════════════════
+   TYPOGRAPHY — Heading · Text · RichText
+   Follows the Token.css premium dark-gold design system.
+   All colour/motion values reference CSS custom properties
+   defined in Token.css so they resolve automatically.
+════════════════════════════════════════════════════════════ */
+
+/* ── BASE RESET ── */
+.typo {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body, Inter, system-ui, sans-serif);
+    color: var(--text-primary, #f3efe8);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ════════════════════════════════════════════════════════════
+   HEADING
+════════════════════════════════════════════════════════════ */
+
+.typo--heading {
+    font-family: var(--font-display, "Clash Display", Inter, sans-serif);
+    color: var(--text-primary, #f3efe8);
+    font-weight: 700;
+}
+
+/* Per-level colour accents & subtle styling */
+.typo--h1 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+}
+
+.typo--h2 {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.4px;
+}
+
+.typo--h3 {
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+}
+
+.typo--h4 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.2px;
+}
+
+.typo--h5 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0px;
+}
+
+.typo--h6 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   TEXT VARIANTS
+════════════════════════════════════════════════════════════ */
+
+.typo--text {
+    font-family: var(--font-body, Inter, system-ui, sans-serif);
+    color: var(--text-primary, #f3efe8);
+}
+
+/* body — default readable paragraph */
+.typo--text-body {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-secondary, #c4bfb7);
+}
+
+/* caption — small supporting text */
+.typo--text-caption {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--text-muted, #8b867f);
+}
+
+/* overline — category label above a heading */
+.typo--text-overline {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--gold, #d4a843);
+}
+
+/* label — UI form labels, nav items */
+.typo--text-label {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text-primary, #f3efe8);
+}
+
+/* ════════════════════════════════════════════════════════════
+   RICH TEXT
+   Styles cascade to inner elements rendered from HTML strings.
+════════════════════════════════════════════════════════════ */
+
+.typo--richtext {
+    font-family: var(--font-body, Inter, system-ui, sans-serif);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text-secondary, #c4bfb7);
+}
+
+/* ── Headings inside rich text ── */
+.typo--richtext h1,
+.typo--richtext h2,
+.typo--richtext h3,
+.typo--richtext h4,
+.typo--richtext h5,
+.typo--richtext h6 {
+    font-family: var(--font-display, "Clash Display", Inter, sans-serif);
+    color: var(--text-primary, #f3efe8);
+    margin-top: 1.6em;
+    margin-bottom: 0.5em;
+    line-height: 1.25;
+}
+
+.typo--richtext h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.typo--richtext h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.typo--richtext h3 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+}
+
+.typo--richtext h4 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.typo--richtext h5 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.typo--richtext h6 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted, #8b867f);
+}
+
+/* ── Paragraph ── */
+.typo--richtext p {
+    margin-top: 0;
+    margin-bottom: 1em;
+}
+
+.typo--richtext p:last-child {
+    margin-bottom: 0;
+}
+
+/* ── Lists ── */
+.typo--richtext ul,
+.typo--richtext ol {
+    padding-left: 1.4em;
+    margin-top: 0;
+    margin-bottom: 1em;
+}
+
+.typo--richtext li {
+    margin-bottom: 0.35em;
+    line-height: 1.6;
+}
+
+.typo--richtext li::marker {
+    color: var(--gold, #d4a843);
+}
+
+/* ── Blockquote ── */
+.typo--richtext blockquote {
+    margin: 1.2em 0;
+    padding: 12px 18px;
+    border-left: 3px solid var(--gold, #d4a843);
+    background: rgba(212, 168, 67, 0.06);
+    border-radius: 0 var(--r-sm, 10px) var(--r-sm, 10px) 0;
+    color: var(--text-muted, #8b867f);
+    font-style: italic;
+}
+
+.typo--richtext blockquote p {
+    margin: 0;
+}
+
+/* ── Inline code ── */
+.typo--richtext code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.875em;
+    font-style: normal;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: var(--r-xs, 6px);
+    padding: 0.15em 0.4em;
+    color: var(--gold-light, #f0cc5e);
+}
+
+/* ── Code block ── */
+.typo--richtext pre {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 13px;
+    background: rgba(9, 9, 11, 0.85);
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06));
+    border-radius: var(--r-sm, 10px);
+    padding: 16px 20px;
+    margin: 1em 0;
+    overflow-x: auto;
+    color: var(--text-primary, #f3efe8);
+    line-height: 1.65;
+}
+
+.typo--richtext pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+    border-radius: 0;
+}
+
+/* ── Horizontal rule ── */
+.typo--richtext hr {
+    border: none;
+    border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06));
+    margin: 1.8em 0;
+}
+
+/* ── Links ── */
+.typo--richtext a {
+    color: var(--gold-light, #f0cc5e);
+    text-decoration: underline;
+    text-decoration-color: rgba(240, 204, 94, 0.35);
+    text-underline-offset: 3px;
+    transition:
+        color var(--dur-fast, 140ms) var(--ease-in-out),
+        text-decoration-color var(--dur-fast, 140ms) var(--ease-in-out);
+}
+
+.typo--richtext a:hover {
+    color: var(--gold-soft, #ffdf8b);
+    text-decoration-color: rgba(255, 223, 139, 0.7);
+}
+
+/* ── Table ── */
+.typo--richtext table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 1em 0;
+}
+
+.typo--richtext th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted, #8b867f);
+    border-bottom: 1px solid var(--border-default, rgba(255, 255, 255, 0.09));
+    padding: 8px 12px;
+}
+
+.typo--richtext td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06));
+    color: var(--text-secondary, #c4bfb7);
+}
+
+.typo--richtext tr:last-child td {
+    border-bottom: none;
+}
+
+/* ── Strong / em ── */
+.typo--richtext strong {
+    font-weight: 600;
+    color: var(--text-primary, #f3efe8);
+}
+
+.typo--richtext em {
+    font-style: italic;
+    color: var(--text-secondary, #c4bfb7);
+}
+
+/* ── Mark (highlight) ── */
+.typo--richtext mark {
+    background: rgba(212, 168, 67, 0.22);
+    color: var(--gold-soft, #ffdf8b);
+    border-radius: 3px;
+    padding: 0.05em 0.25em;
+}
+
+/* ── Small ── */
+.typo--richtext small {
+    font-size: 11px;
+    color: var(--text-muted, #8b867f);
+}
+
+/* ── Abbreviation ── */
+.typo--richtext abbr[title] {
+    text-decoration: underline dotted;
+    text-decoration-color: var(--text-muted, #8b867f);
+    cursor: help;
+}
+
+/* ── Definition list ── */
+.typo--richtext dl {
+    margin: 1em 0;
+}
+
+.typo--richtext dt {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-muted, #8b867f);
+    margin-bottom: 2px;
+}
+
+.typo--richtext dd {
+    margin: 0 0 0.8em 0;
+    color: var(--text-secondary, #c4bfb7);
+}
+
+/* ════════════════════════════════════════════════════════════
+   UTILITY MODIFIERS
+   Applied by the JSX layer based on truncate / lineClamp /
+   breakWord props — work on all three components.
+════════════════════════════════════════════════════════════ */
+
+/* Single-line ellipsis */
+.typo--truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Multi-line clamp — number of lines set via --line-clamp CSS var */
+.typo--clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: var(--line-clamp, 3);
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Allow long words to break anywhere */
+.typo--break {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* ════════════════════════════════════════════════════════════
+   GRADIENT TEXT UTILITY
+   Usage: add className="typo-gradient-gold" (or aurora / fire)
+   to any Heading or Text component.
+════════════════════════════════════════════════════════════ */
+
+.typo-gradient-gold {
+    background: linear-gradient(135deg, var(--gold-deep, #b88622) 0%, var(--gold-light, #f0cc5e) 50%, var(--gold, #d4a843) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.typo-gradient-aurora {
+    background: linear-gradient(135deg, var(--gold-deep, #b88622) 0%, var(--purple, #a78bfa) 55%, var(--gold-light, #f0cc5e) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.typo-gradient-fire {
+    background: linear-gradient(135deg, var(--danger, #f87171) 0%, var(--warning, #fbbf24) 60%, var(--gold-light, #f0cc5e) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ════════════════════════════════════════════════════════════
+   HEADING SLOTS  —  left / right connectors
+════════════════════════════════════════════════════════════ */
+
+/* Generic slot wrapper — used when the slot is a React element */
+.typo-heading-slot {
+    flex-shrink: 0;
+    display: flex;
+    align-items: inherit;
+    line-height: 0;
+}
+
+.typo-heading-slot>svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Text portion — keeps flex: 1 so truncate / clamp work */
+.typo-heading-text {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ── String icon chip ──────────────────────────────────────
+   Applied automatically when a plain string is passed to
+   left= or right=. Size auto-scales per heading level via
+   --chip-sz CSS var (set by renderSlot in JSX).
+──────────────────────────────────────────────────────────── */
+
+.typo-heading-icon-text {
+    /* layout */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+
+    /* ── size ──
+       --chip-sz is injected inline from renderSlot (derived from
+       iconSize prop or heading level). Default 28px fallback.    */
+    width: var(--chip-sz, 28px);
+    height: var(--chip-sz, 28px);
+    padding: 0;
+
+    /* ── typography ──
+       Font size is 42% of the box — three characters still fit.
+       letter-spacing: -0.03em tightens "FAQ"-style labels.       */
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: calc(var(--chip-sz, 28px) * 0.42);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    color: var(--gold-light, #f0cc5e);
+
+    /* ── surface ── */
+    background: rgba(212, 168, 67, 0.10);
+    border: 1.5px solid rgba(212, 168, 67, 0.40);
+
+    /* default shape: squircle */
+    border-radius: 8px;
+
+    /* outer glow + inner highlight */
+    box-shadow:
+        0 0 0 1px rgba(212, 168, 67, 0.10),
+        inset 0 1px 0 rgba(240, 204, 94, 0.12);
+
+    transition:
+        background var(--dur-fast, 140ms) var(--ease-in-out),
+        border-color var(--dur-fast, 140ms) var(--ease-in-out),
+        box-shadow var(--dur-fast, 140ms) var(--ease-in-out);
+}
+
+/* ── Shape variants ────────────────────────────────────────
+   data-shape attribute set by iconShape prop in JSX.
+──────────────────────────────────────────────────────────── */
+
+/* squircle — default, explicit alias */
+.typo-heading-icon-text[data-shape="squircle"] {
+    border-radius: 8px;
+}
+
+/* square — sharper corners */
+.typo-heading-icon-text[data-shape="square"] {
+    border-radius: 4px;
+}
+
+/* pill — fully rounded, horizontal padding so text breathes */
+.typo-heading-icon-text[data-shape="pill"] {
+    border-radius: 9999px;
+    width: auto;
+    height: var(--chip-sz, 28px);
+    padding: 0 calc(var(--chip-sz, 28px) * 0.36);
+    min-width: var(--chip-sz, 28px);
+}
+
+/* circle */
+.typo-heading-icon-text[data-shape="circle"] {
+    border-radius: 50%;
+}
+
+/* diamond — rotated 45°; text counter-rotated */
+.typo-heading-icon-text[data-shape="diamond"] {
+    border-radius: 4px;
+    transform: rotate(45deg);
+}
+
+.typo-heading-icon-text[data-shape="diamond"]>span {
+    display: inline-block;
+    transform: rotate(-45deg);
+}
+
+/* none — bare glyph, no chrome */
+.typo-heading-icon-text[data-shape="none"] {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    width: auto;
+    height: auto;
+    padding: 0;
+    font-size: calc(var(--chip-sz, 28px) * 0.64);
+}
+
+/* ── Right slot — muted so it reads as metadata,
+      not a competing label ── */
+.typo-heading-icon-text--right {
+    color: var(--gold, #d4a843);
+    background: rgba(212, 168, 67, 0.06);
+    border-color: rgba(212, 168, 67, 0.25);
+    box-shadow: none;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SELECTION COLOUR
+════════════════════════════════════════════════════════════ */
+
+.typo ::selection,
+.typo::selection {
+    background: rgba(212, 168, 67, 0.28);
+    color: var(--gold-soft, #ffdf8b);
+}

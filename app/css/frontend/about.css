@@ -1,0 +1,1007 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   about.css — Public About page  (complete)
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Tokens ── */
+.ab {
+    --gold: #c9a84c;
+    --gold-l: #d4a94f;
+    --gold-dim: rgba(201, 168, 76, 0.12);
+    --gold-mid: rgba(201, 168, 76, 0.35);
+    --gold-glow: rgba(201, 168, 76, 0.08);
+    --bg: #080810;
+    --bg-card: #0f0f1c;
+    --bg-card2: #131325;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-g: rgba(201, 168, 76, 0.25);
+    --text: #f0f0f4;
+    --text-m: #b0b0c4;
+    --text-d: #5a5a72;
+    --green: #4ade80;
+    --blue: #60a5fa;
+    --amber: #fbbf24;
+    --font-h: 'Oxanium', monospace;
+    --font-b: 'DM Sans', system-ui, sans-serif;
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease: cubic-bezier(0, 0, 0.2, 1);
+}
+
+.ab {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-b);
+    overflow-x: hidden;
+}
+
+.ab-wrap {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Background
+───────────────────────────────────────────────────────────────────────────── */
+
+.ab-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.ab-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 70% at 60% 20%, black 10%, transparent 100%);
+}
+
+.ab-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    animation: abOrb 16s ease-in-out infinite alternate;
+}
+
+.ab-orb-1 {
+    width: 700px;
+    height: 600px;
+    top: -200px;
+    right: -150px;
+    background: radial-gradient(circle, rgba(201, 168, 76, 0.07), transparent 70%);
+}
+
+.ab-orb-2 {
+    width: 500px;
+    height: 500px;
+    top: 40%;
+    left: -100px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.06), transparent 70%);
+    animation-direction: alternate-reverse;
+    animation-duration: 20s;
+}
+
+@keyframes abOrb {
+    from {
+        transform: translate(0, 0)
+    }
+
+    to {
+        transform: translate(24px, 20px)
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   § 1  HERO
+───────────────────────────────────────────────────────────────────────────── */
+
+.ab-hero {
+    position: relative;
+    z-index: 1;
+    padding: 7rem 0 5rem;
+}
+
+.ab-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 5rem;
+    align-items: center;
+}
+
+/* Left */
+.ab-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-family: var(--font-h);
+    font-size: .62rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold-l);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: abUp .6s var(--spring) .05s forwards;
+}
+
+.ab-eyebrow-dash {
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+    box-shadow: 0 0 6px var(--gold);
+}
+
+.ab-name {
+    font-family: var(--font-h);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: .95;
+    color: var(--text);
+    margin-bottom: .625rem;
+    opacity: 0;
+    animation: abUp .65s var(--spring) .12s forwards;
+}
+
+.ab-role {
+    font-family: var(--font-h);
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: .02em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: abUp .6s var(--spring) .2s forwards;
+}
+
+.ab-bio {
+    font-size: .95rem;
+    color: var(--text-m);
+    line-height: 1.85;
+    max-width: 460px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: abUp .6s var(--spring) .28s forwards;
+}
+
+/* Buttons */
+.ab-btns {
+    display: flex;
+    gap: .875rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: abUp .6s var(--spring) .34s forwards;
+}
+
+.ab-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .7rem 1.5rem;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, var(--gold), #9e7828);
+    color: #080810;
+    font-family: var(--font-h);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 20px var(--gold-mid);
+    transition: transform .2s var(--spring), box-shadow .2s;
+}
+
+.ab-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px var(--gold-mid);
+}
+
+.ab-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .7rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-g);
+    background: var(--gold-dim);
+    color: var(--gold-l);
+    font-family: var(--font-h);
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s var(--spring);
+}
+
+.ab-btn-ghost:hover {
+    background: rgba(201, 168, 76, .16);
+    border-color: rgba(201, 168, 76, .5);
+    transform: translateY(-2px);
+}
+
+/* Stats */
+.ab-stats {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: abUp .6s var(--spring) .42s forwards;
+}
+
+.ab-stat-num {
+    font-family: var(--font-h);
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: .25rem;
+}
+
+.ab-stat-num span {
+    color: var(--gold);
+}
+
+.ab-stat-label {
+    font-size: .68rem;
+    font-family: var(--font-h);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-d);
+}
+
+/* Avatar */
+.ab-avatar-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    opacity: 0;
+    animation: abRight .7s var(--spring) .18s forwards;
+}
+
+.ab-avatar {
+    width: 100%;
+    aspect-ratio: 3/4;
+    border-radius: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, .5), 0 0 80px var(--gold-glow);
+}
+
+.ab-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ab-avatar-initials {
+    font-family: var(--font-h);
+    font-size: clamp(4rem, 12vw, 8rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    color: rgba(201, 168, 76, .12);
+    user-select: none;
+}
+
+/* Floating badges */
+.ab-badge {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    background: #0e0e1e;
+    border-radius: 12px;
+    padding: .55rem 1rem;
+    font-family: var(--font-h);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .5);
+}
+
+.ab-badge-avail {
+    bottom: -1.25rem;
+    left: -1.25rem;
+    border: 1px solid rgba(74, 222, 128, .25);
+    font-size: .62rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--green);
+    animation: abBadge .5s var(--spring) .7s both;
+}
+
+.ab-badge-loc {
+    top: -1.25rem;
+    right: -1.25rem;
+    border: 1px solid var(--border);
+    font-size: .75rem;
+    color: var(--text-m);
+    animation: abBadge .5s var(--spring) .8s both;
+}
+
+.ab-avail-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes abBadge {
+    from {
+        opacity: 0;
+        transform: scale(.8) translateY(8px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes dotPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1)
+    }
+
+    50% {
+        opacity: .4;
+        transform: scale(.6)
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Section common
+───────────────────────────────────────────────────────────────────────────── */
+
+.ab-section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 0;
+}
+
+.ab-sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.ab-sec-title {
+    font-family: var(--font-h);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -.025em;
+    color: var(--text);
+}
+
+.ab-sec-title span {
+    color: var(--gold);
+}
+
+.ab-sec-sub {
+    font-size: .75rem;
+    color: var(--text-d);
+    font-family: var(--font-h);
+    letter-spacing: .08em;
+}
+
+.ab-rule {
+    position: relative;
+    z-index: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-g), transparent);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   § 2  SKILLS
+───────────────────────────────────────────────────────────────────────────── */
+
+.ab-skill-filters {
+    display: flex;
+    gap: .375rem;
+    flex-wrap: wrap;
+}
+
+.ab-skill-tab {
+    padding: .35rem .875rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-d);
+    font-family: var(--font-h);
+    font-size: .65rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .2s var(--ease);
+}
+
+.ab-skill-tab:hover {
+    color: var(--text-m);
+    border-color: rgba(255, 255, 255, .16);
+}
+
+.ab-skill-tab.on {
+    background: var(--gold-dim);
+    border-color: var(--border-g);
+    color: var(--gold-l);
+}
+
+.ab-skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: .75rem;
+}
+
+.ab-skill {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.125rem 1rem 1.25rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .22s, background .22s, transform .22s var(--spring), box-shadow .22s;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: abUp .5s var(--spring) var(--d, 0s) forwards;
+}
+
+.ab-skill:hover {
+    border-color: var(--border-g);
+    background: var(--bg-card2);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .4), 0 0 30px var(--gold-glow);
+}
+
+.ab-skill-bar-bg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, .04);
+}
+
+.ab-skill-bar {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-l));
+    transition: width 1.2s var(--spring);
+}
+
+.ab-skill-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: .875rem;
+    font-size: .95rem;
+    background: var(--gold-dim);
+    border: 1px solid var(--border-g);
+    color: var(--gold);
+    transition: background .2s, box-shadow .2s;
+}
+
+.ab-skill:hover .ab-skill-icon {
+    background: rgba(201, 168, 76, .18);
+    box-shadow: 0 0 16px var(--gold-mid);
+}
+
+.ab-skill[data-c="frontend"] .ab-skill-icon {
+    background: rgba(96, 165, 250, .1);
+    border-color: rgba(96, 165, 250, .25);
+    color: var(--blue);
+}
+
+.ab-skill[data-c="backend"] .ab-skill-icon {
+    background: rgba(74, 222, 128, .08);
+    border-color: rgba(74, 222, 128, .22);
+    color: var(--green);
+}
+
+.ab-skill[data-c="tools"] .ab-skill-icon {
+    background: rgba(251, 191, 36, .08);
+    border-color: rgba(251, 191, 36, .22);
+    color: var(--amber);
+}
+
+.ab-skill-name {
+    font-size: .825rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: .2rem;
+}
+
+.ab-skill-cat {
+    font-size: .62rem;
+    font-family: var(--font-h);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-d);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   § 3  EXPERIENCE TIMELINE  (redesigned)
+───────────────────────────────────────────────────────────────────────────── */
+
+.ab-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+}
+
+/* Single continuous line behind all items */
+.ab-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold) 0%, rgba(201, 168, 76, .3) 40%, transparent 100%);
+    border-radius: 2px;
+}
+
+.ab-exp {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 1.75rem;
+    position: relative;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: abUp .55s var(--spring) var(--d, 0s) forwards;
+}
+
+/* Dot + connector */
+.ab-exp-dot-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 2px;
+    position: relative;
+}
+
+.ab-exp-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--bg);
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 0 4px rgba(201, 168, 76, .15), 0 0 16px var(--gold);
+    position: relative;
+    z-index: 2;
+    transition: box-shadow .3s, border-color .3s;
+}
+
+.ab-exp:hover .ab-exp-dot {
+    box-shadow: 0 0 0 6px rgba(201, 168, 76, .2), 0 0 24px var(--gold);
+}
+
+/* The 2px line per item — connects dot to next */
+.ab-exp-line {
+    width: 2px;
+    flex: 1;
+    margin-top: 6px;
+    background: linear-gradient(to bottom, rgba(201, 168, 76, .3), transparent);
+    min-height: 24px;
+}
+
+.ab-exp:last-child .ab-exp-line {
+    display: none;
+}
+
+/* Card */
+.ab-exp-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 0;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .25s, background .25s, transform .25s var(--spring), box-shadow .25s;
+}
+
+.ab-exp-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    opacity: 0;
+    border-radius: 0 0 0 16px;
+    transition: opacity .3s;
+}
+
+.ab-exp:hover .ab-exp-card {
+    border-color: var(--border-g);
+    background: var(--bg-card2);
+    transform: translateX(4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .4), 0 0 40px var(--gold-glow);
+}
+
+.ab-exp:hover .ab-exp-card::before {
+    opacity: 1;
+}
+
+/* Card header row */
+.ab-exp-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: .875rem;
+    flex-wrap: wrap;
+}
+
+.ab-exp-titles {}
+
+.ab-exp-role {
+    font-family: var(--font-h);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: .3rem;
+    line-height: 1.2;
+}
+
+.ab-exp-meta {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: wrap;
+    font-size: .8rem;
+    color: var(--gold-l);
+}
+
+.ab-exp-meta-sep {
+    color: var(--text-d);
+}
+
+.ab-exp-location {
+    color: var(--text-d);
+    font-size: .78rem;
+}
+
+/* Date + badge */
+.ab-exp-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .375rem;
+    flex-shrink: 0;
+}
+
+.ab-exp-date {
+    font-family: var(--font-h);
+    font-size: .68rem;
+    letter-spacing: .07em;
+    color: var(--text-d);
+    white-space: nowrap;
+}
+
+.ab-current-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .2rem .625rem;
+    border-radius: 999px;
+    background: rgba(74, 222, 128, .1);
+    border: 1px solid rgba(74, 222, 128, .25);
+    font-family: var(--font-h);
+    font-size: .58rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--green);
+    white-space: nowrap;
+}
+
+.ab-current-badge::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+    animation: dotPulse 2s ease-in-out infinite;
+}
+
+.ab-exp-desc {
+    font-size: .875rem;
+    color: var(--text-m);
+    line-height: 1.78;
+    margin-bottom: 1rem;
+    border-top: 1px solid var(--border);
+    padding-top: .875rem;
+}
+
+.ab-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem;
+}
+
+.ab-tag {
+    font-size: .62rem;
+    font-family: var(--font-h);
+    letter-spacing: .07em;
+    padding: .2rem .6rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .08);
+    color: var(--text-d);
+    transition: border-color .2s, color .2s, background .2s;
+}
+
+.ab-exp:hover .ab-tag {
+    border-color: rgba(201, 168, 76, .18);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   § 4  EDUCATION
+───────────────────────────────────────────────────────────────────────────── */
+
+.ab-edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.ab-edu {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.625rem;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: abUp .55s var(--spring) var(--d, 0s) forwards;
+    transition: border-color .22s, background .22s, transform .22s var(--spring), box-shadow .22s;
+}
+
+.ab-edu::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+    opacity: 0;
+    transition: opacity .25s;
+}
+
+.ab-edu:hover {
+    border-color: var(--border-g);
+    background: var(--bg-card2);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .4), 0 0 30px var(--gold-glow);
+}
+
+.ab-edu:hover::before {
+    opacity: 1;
+}
+
+.ab-edu-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: var(--gold-dim);
+    border: 1px solid var(--border-g);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    margin-bottom: 1.125rem;
+    transition: background .2s, box-shadow .2s;
+}
+
+.ab-edu:hover .ab-edu-icon {
+    background: rgba(201, 168, 76, .18);
+    box-shadow: 0 0 16px var(--gold-mid);
+}
+
+.ab-edu-degree {
+    font-family: var(--font-h);
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: .2rem;
+}
+
+.ab-edu-field {
+    font-size: .82rem;
+    color: var(--gold-l);
+    margin-bottom: .5rem;
+}
+
+.ab-edu-school {
+    font-size: .82rem;
+    color: var(--text-m);
+    margin-bottom: .75rem;
+}
+
+.ab-edu-years {
+    font-family: var(--font-h);
+    font-size: .62rem;
+    letter-spacing: .1em;
+    color: var(--text-d);
+    text-transform: uppercase;
+}
+
+.ab-edu-desc {
+    font-size: .8rem;
+    color: var(--text-d);
+    margin-top: .75rem;
+    line-height: 1.7;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   § 5  CTA
+───────────────────────────────────────────────────────────────────────────── */
+
+.ab-cta {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 7rem;
+}
+
+.ab-cta-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-g);
+    border-radius: 20px;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.ab-cta-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: .6;
+}
+
+.ab-cta-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201, 168, 76, .06), transparent);
+    pointer-events: none;
+}
+
+.ab-cta-title {
+    font-family: var(--font-h);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -.025em;
+    color: var(--text);
+    margin-bottom: .875rem;
+}
+
+.ab-cta-title span {
+    color: var(--gold);
+}
+
+.ab-cta-desc {
+    font-size: .9rem;
+    color: var(--text-m);
+    line-height: 1.75;
+    max-width: 460px;
+    margin-inline: auto;
+    margin-bottom: 2rem;
+}
+
+.ab-cta-btns {
+    display: flex;
+    gap: .875rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Shared keyframes
+───────────────────────────────────────────────────────────────────────────── */
+
+@keyframes abUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes abRight {
+    from {
+        opacity: 0;
+        transform: translateX(28px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Responsive
+───────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width:900px) {
+    .ab-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .ab-avatar-wrap {
+        max-width: 300px;
+        margin-inline: auto;
+        animation-name: abUp;
+    }
+}
+
+@media (max-width:600px) {
+    .ab-stats {
+        gap: 1.5rem;
+    }
+
+    .ab-exp-header {
+        flex-direction: column;
+        gap: .5rem;
+    }
+
+    .ab-exp-right {
+        align-items: flex-start;
+    }
+
+    .ab-skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ab-cta-card {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .ab-timeline::before {
+        left: 5px;
+    }
+
+    .ab-exp {
+        gap: 0 1.25rem;
+    }
+}

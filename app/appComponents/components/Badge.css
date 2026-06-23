@@ -1,0 +1,938 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    border: 1.5px solid transparent;
+    border-radius: var(--form-radius-sm, 6px);
+    cursor: default;
+    user-select: none;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform var(--form-duration, 140ms) var(--form-ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)),
+        box-shadow var(--form-duration, 140ms) var(--form-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+        background var(--form-duration, 140ms) var(--form-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+        border-color var(--form-duration, 140ms) var(--form-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+/* ── SIZES ── */
+.badge-xs {
+    height: 18px;
+    padding: 0 7px;
+    font-size: 10px;
+    border-radius: var(--form-radius-xs, 4px);
+}
+
+.badge-sm {
+    height: 22px;
+    padding: 0 9px;
+    font-size: 11px;
+    border-radius: var(--form-radius-xs, 4px);
+}
+
+.badge-md {
+    height: 26px;
+    padding: 0 11px;
+}
+
+.badge-lg {
+    height: 32px;
+    padding: 0 14px;
+    font-size: 13px;
+    border-radius: var(--form-radius-md, 8px);
+}
+
+.badge-xl {
+    height: 38px;
+    padding: 0 18px;
+    font-size: 14px;
+    border-radius: var(--form-radius-md, 8px);
+}
+
+.badge-pill {
+    border-radius: var(--form-radius-pill, 999px) !important;
+}
+
+/* ── VARIANTS ── */
+.badge-primary {
+    background: var(--form-accent-dim);
+    border-color: rgba(212, 168, 67, 0.35);
+    color: var(--form-accent-bright);
+}
+
+.badge-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--form-border);
+    color: var(--form-text-secondary);
+}
+
+.badge-success {
+    background: var(--form-success-bg);
+    border-color: var(--form-success-border);
+    color: var(--form-success-text);
+}
+
+.badge-danger {
+    background: var(--form-error-bg);
+    border-color: var(--form-error-border);
+    color: var(--form-error-text);
+}
+
+.badge-warning {
+    background: var(--form-warning-bg);
+    border-color: var(--form-warning-border);
+    color: var(--form-warning-text);
+}
+
+.badge-info {
+    background: var(--form-info-bg);
+    border-color: var(--form-info-border);
+    color: var(--form-info-text);
+}
+
+.badge-ghost {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: var(--form-text-secondary);
+}
+
+.badge-solid-primary {
+    background: var(--form-accent);
+    border-color: var(--form-accent);
+    color: #0d0d10;
+}
+
+.badge-solid-success {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #f0fdf4;
+}
+
+.badge-solid-danger {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #fff1f1;
+}
+
+.badge-solid-info {
+    background: #7c3aed;
+    border-color: #7c3aed;
+    color: #f5f3ff;
+}
+
+/* ── STATUSBADGE-COMPAT VARIANTS ── */
+.badge-purple {
+    background: rgba(167, 139, 250, 0.08);
+    border-color: rgba(167, 139, 250, 0.35);
+    color: var(--form-info-text, #a78bfa);
+}
+
+.badge-neutral {
+    background: rgba(139, 143, 168, 0.08);
+    border-color: rgba(139, 143, 168, 0.25);
+    color: var(--form-text-secondary, #8b8fa8);
+}
+
+.badge-accent {
+    background: var(--form-accent, #d4a843);
+    border-color: var(--form-accent, #d4a843);
+    color: #0d0d10;
+    font-weight: 700;
+    box-shadow: 0 0 20px rgba(212, 168, 67, 0.25);
+}
+
+/* ── ICON SLOT ── */
+.badge-icon-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 13px;
+    height: 13px;
+}
+
+.badge-icon-slot svg {
+    width: 100%;
+    height: 100%;
+}
+
+.badge-lg .badge-icon-slot,
+.badge-xl .badge-icon-slot {
+    width: 15px;
+    height: 15px;
+}
+
+/* ── DOT ── */
+.badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.badge-xs .badge-dot {
+    width: 5px;
+    height: 5px;
+}
+
+.badge-lg .badge-dot,
+.badge-xl .badge-dot {
+    width: 7px;
+    height: 7px;
+}
+
+/* dot animations */
+.badge-live .badge-dot,
+.badge-dot-live {
+    animation: badge-dot-live 1.5s ease-in-out infinite;
+}
+
+.badge-dot-blink {
+    animation: badge-dot-blink 1s step-end infinite;
+}
+
+.badge-dot-ping {
+    position: relative;
+}
+
+.badge-dot-ping::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: inherit;
+    opacity: 0.5;
+    animation: badge-dot-ping 1.4s ease-out infinite;
+}
+
+@keyframes badge-dot-live {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.7);
+    }
+}
+
+@keyframes badge-dot-ping {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+@keyframes badge-dot-blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ── REMOVE BUTTON ── */
+.badge-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.7;
+    transition: opacity 120ms, background 120ms, transform 120ms;
+    flex-shrink: 0;
+    padding: 0;
+}
+
+.badge-remove:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.16);
+    transform: scale(1.15);
+}
+
+.badge-remove svg {
+    width: 8px;
+    height: 8px;
+}
+
+/* ── COUNT ── */
+.badge-count {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: var(--form-radius-pill, 999px);
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+/* ════════════════════════════════════════════════════════════
+   BORDER ANIMATIONS
+════════════════════════════════════════════════════════════ */
+
+/* pulse — per semantic color */
+.badge-border-pulse {
+    animation: badge-border-pulse 2s ease-in-out infinite;
+}
+
+.badge-border-pulse-success {
+    animation: badge-border-pulse-success 2s ease-in-out infinite;
+}
+
+.badge-border-pulse-danger {
+    animation: badge-border-pulse-danger 1.8s ease-in-out infinite;
+}
+
+.badge-border-pulse-warning {
+    animation: badge-border-pulse-warning 2s ease-in-out infinite;
+}
+
+.badge-border-pulse-info {
+    animation: badge-border-pulse-info 2s ease-in-out infinite;
+}
+
+@keyframes badge-border-pulse {
+
+    0%,
+    100% {
+        border-color: rgba(212, 168, 67, 0.35);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--form-accent-bright);
+        box-shadow: 0 0 10px rgba(212, 168, 67, 0.28), inset 0 0 8px rgba(212, 168, 67, 0.07);
+    }
+}
+
+@keyframes badge-border-pulse-success {
+
+    0%,
+    100% {
+        border-color: var(--form-success-border);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--form-success-text);
+        box-shadow: 0 0 10px rgba(74, 222, 128, 0.25);
+    }
+}
+
+@keyframes badge-border-pulse-danger {
+
+    0%,
+    100% {
+        border-color: var(--form-error-border);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--form-error-text);
+        box-shadow: 0 0 10px rgba(248, 113, 113, 0.25);
+    }
+}
+
+@keyframes badge-border-pulse-warning {
+
+    0%,
+    100% {
+        border-color: var(--form-warning-border);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--form-warning-text);
+        box-shadow: 0 0 10px rgba(251, 191, 36, 0.25);
+    }
+}
+
+@keyframes badge-border-pulse-info {
+
+    0%,
+    100% {
+        border-color: var(--form-info-border);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--form-info-text);
+        box-shadow: 0 0 10px rgba(96, 165, 250, 0.25);
+    }
+}
+
+/* spinning gradient border — requires overflow:visible on wrapper */
+.badge-border-spin,
+.badge-border-spin-aurora,
+.badge-border-spin-danger {
+    overflow: visible;
+    border-color: transparent;
+}
+
+.badge-border-spin::before,
+.badge-border-spin-aurora::before,
+.badge-border-spin-danger::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 20%,
+            var(--gold, #d4a843) 40%,
+            var(--gold-light, #f0cc5e) 50%,
+            var(--gold, #d4a843) 60%,
+            transparent 80%);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: badge-border-spin 2.4s linear infinite;
+    z-index: 0;
+}
+
+.badge-border-spin-aurora::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 15%,
+            var(--gold-deep, #b88622) 35%,
+            var(--purple, #a78bfa) 50%,
+            var(--gold-deep, #b88622) 65%,
+            transparent 85%);
+}
+
+.badge-border-spin-danger::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 20%,
+            var(--danger, #f87171) 40%,
+            rgba(255, 180, 180, 0.9) 50%,
+            var(--danger, #f87171) 60%,
+            transparent 80%);
+    animation-duration: 1.8s;
+}
+
+@keyframes badge-border-spin {
+    to {
+        --border-angle: 360deg;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════
+   BACKGROUND GRADIENT ANIMATIONS
+════════════════════════════════════════════════════════════ */
+.badge-gradient {
+    background: linear-gradient(90deg, rgba(212, 168, 67, 0.12) 0%, rgba(167, 139, 250, 0.18) 50%, rgba(212, 168, 67, 0.12) 100%);
+    background-size: 200% 100%;
+    border-color: rgba(167, 139, 250, 0.30);
+    color: #c4b5fd;
+    animation: badge-gradient-flow 3s ease infinite;
+}
+
+.badge-gradient-gold {
+    background: linear-gradient(90deg, rgba(212, 168, 67, 0.15), rgba(232, 192, 96, 0.28), rgba(212, 168, 67, 0.15));
+    background-size: 200% 100%;
+    border-color: rgba(232, 192, 96, 0.40);
+    color: var(--form-accent-bright);
+    animation: badge-gradient-flow 2.5s ease infinite;
+}
+
+/* cyan → blue flowing */
+.badge-gradient-ocean {
+    background: linear-gradient(90deg, rgba(6, 182, 212, 0.12), rgba(96, 165, 250, 0.22), rgba(6, 182, 212, 0.12));
+    background-size: 200% 100%;
+    border-color: rgba(96, 165, 250, 0.35);
+    color: #7dd3fc;
+    animation: badge-gradient-flow 3s ease infinite;
+}
+
+/* green → teal flowing */
+.badge-gradient-nature {
+    background: linear-gradient(90deg, rgba(74, 222, 128, 0.10), rgba(52, 211, 153, 0.22), rgba(74, 222, 128, 0.10));
+    background-size: 200% 100%;
+    border-color: rgba(74, 222, 128, 0.32);
+    color: #6ee7b7;
+    animation: badge-gradient-flow 3s ease infinite;
+}
+
+/* red → orange flowing */
+.badge-gradient-fire {
+    background: linear-gradient(90deg, rgba(239, 68, 68, 0.12), rgba(251, 146, 60, 0.22), rgba(239, 68, 68, 0.12));
+    background-size: 200% 100%;
+    border-color: rgba(251, 146, 60, 0.35);
+    color: #fca5a5;
+    animation: badge-gradient-flow 2.8s ease infinite;
+}
+
+/* full spectrum rainbow flowing */
+.badge-gradient-rainbow {
+    background: linear-gradient(90deg,
+            rgba(248, 113, 113, 0.18),
+            rgba(251, 191, 36, 0.18),
+            rgba(74, 222, 128, 0.18),
+            rgba(96, 165, 250, 0.18),
+            rgba(167, 139, 250, 0.18),
+            rgba(248, 113, 113, 0.18));
+    background-size: 300% 100%;
+    border-color: rgba(167, 139, 250, 0.30);
+    color: #e2e8f0;
+    animation: badge-gradient-flow 4s linear infinite;
+}
+
+/* silver / chrome shimmer */
+.badge-gradient-silver {
+    background: linear-gradient(90deg, rgba(148, 163, 184, 0.10), rgba(226, 232, 240, 0.22), rgba(148, 163, 184, 0.10));
+    background-size: 200% 100%;
+    border-color: rgba(203, 213, 225, 0.30);
+    color: #cbd5e1;
+    animation: badge-gradient-flow 3s ease infinite;
+}
+
+/* rose / pink flowing */
+.badge-gradient-rose {
+    background: linear-gradient(90deg, rgba(244, 114, 182, 0.10), rgba(251, 113, 133, 0.20), rgba(244, 114, 182, 0.10));
+    background-size: 200% 100%;
+    border-color: rgba(251, 113, 133, 0.32);
+    color: #fda4af;
+    animation: badge-gradient-flow 3s ease infinite;
+}
+
+@keyframes badge-gradient-flow {
+    0% {
+        background-position: 200% 50%;
+    }
+
+    100% {
+        background-position: -200% 50%;
+    }
+}
+
+/* shimmer sweep */
+.badge-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.09) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: badge-shimmer-sweep 2s ease-in-out infinite;
+}
+
+@keyframes badge-shimmer-sweep {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* float */
+.badge-float {
+    animation: badge-float 3s ease-in-out infinite;
+}
+
+@keyframes badge-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+/* ── GROUP ── */
+.badge-group {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* gap prop set হলে শুধু gap বাড়ে — connected bar shape অক্ষুণ্ণ থাকে */
+.badge-group--spaced {
+    gap: var(--badge-group-gap, 6px);
+}
+
+.badge-group .badge {
+    border-radius: 0;
+    border-right-width: 0;
+}
+
+.badge-group .badge:first-child {
+    border-radius: var(--form-radius-sm, 6px) 0 0 var(--form-radius-sm, 6px);
+}
+
+.badge-group .badge:last-child {
+    border-radius: 0 var(--form-radius-sm, 6px) var(--form-radius-sm, 6px) 0;
+    border-right-width: 1.5px;
+}
+
+.badge-group.badge-group-pill .badge:first-child {
+    border-radius: var(--form-radius-pill, 999px) 0 0 var(--form-radius-pill, 999px);
+}
+
+.badge-group.badge-group-pill .badge:last-child {
+    border-radius: 0 var(--form-radius-pill, 999px) var(--form-radius-pill, 999px) 0;
+}
+
+/* ── STACK ── */
+.badge-stack {
+    display: inline-flex;
+    align-items: center;
+}
+
+.badge-stack .badge {
+    margin-left: -8px;
+    border: 2px solid var(--badge-stack-bg, #0d0d10);
+}
+
+.badge-stack .badge:first-child {
+    margin-left: 0;
+}
+
+
+
+
+/* ════════════════════════════════════════════════════════════
+   BORDER SPIN ANIMATIONS — same technique as Button
+   ::before = conic gradient  z-index:-2
+   ::after  = solid bg fill   z-index:-1
+   Only the 1.5px border strip is visible — bg/text untouched.
+════════════════════════════════════════════════════════════ */
+
+[class*="badge-spin-"] {
+    border: 1.5px solid transparent !important;
+    background-clip: border-box;
+}
+
+[class*="badge-spin-"]::before {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    border-radius: inherit;
+    z-index: -2;
+    animation: badge-conic-spin linear infinite;
+}
+
+[class*="badge-spin-"]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: -1;
+    background: var(--badge-inner-bg, #141418);
+}
+
+/* Per-variant inner bg — must match each variant's background */
+.badge-primary[class*="badge-spin-"]::after {
+    --badge-inner-bg: var(--form-accent-dim);
+}
+
+.badge-secondary[class*="badge-spin-"]::after {
+    --badge-inner-bg: rgba(255, 255, 255, 0.05);
+}
+
+.badge-success[class*="badge-spin-"]::after {
+    --badge-inner-bg: var(--form-success-bg);
+}
+
+.badge-danger[class*="badge-spin-"]::after {
+    --badge-inner-bg: var(--form-error-bg);
+}
+
+.badge-warning[class*="badge-spin-"]::after {
+    --badge-inner-bg: var(--form-warning-bg);
+}
+
+.badge-info[class*="badge-spin-"]::after {
+    --badge-inner-bg: var(--form-info-bg);
+}
+
+.badge-ghost[class*="badge-spin-"]::after {
+    --badge-inner-bg: transparent;
+}
+
+.badge-solid-primary[class*="badge-spin-"]::after {
+    --badge-inner-bg: var(--form-accent);
+}
+
+.badge-solid-success[class*="badge-spin-"]::after {
+    --badge-inner-bg: #16a34a;
+}
+
+.badge-solid-danger[class*="badge-spin-"]::after {
+    --badge-inner-bg: #dc2626;
+}
+
+.badge-solid-info[class*="badge-spin-"]::after {
+    --badge-inner-bg: #7c3aed;
+}
+
+.badge-gradient[class*="badge-spin-"]::after,
+.badge-gradient-gold[class*="badge-spin-"]::after,
+.badge-gradient-ocean[class*="badge-spin-"]::after,
+.badge-gradient-nature[class*="badge-spin-"]::after,
+.badge-gradient-fire[class*="badge-spin-"]::after,
+.badge-gradient-rainbow[class*="badge-spin-"]::after,
+.badge-gradient-silver[class*="badge-spin-"]::after,
+.badge-gradient-rose[class*="badge-spin-"]::after {
+    --badge-inner-bg: #141418;
+}
+
+.badge-purple[class*="badge-spin-"]::after {
+    --badge-inner-bg: rgba(167, 139, 250, 0.08);
+}
+
+.badge-neutral[class*="badge-spin-"]::after {
+    --badge-inner-bg: rgba(139, 143, 168, 0.08);
+}
+
+.badge-accent[class*="badge-spin-"]::after {
+    --badge-inner-bg: var(--form-accent, #d4a843);
+}
+
+.badge-spin-gold::before,
+.badge-spin-gold-plain::before {
+    animation-duration: 2.4s;
+}
+
+.badge-spin-rainbow::before,
+.badge-spin-rainbow-plain::before {
+    animation-duration: 3s;
+}
+
+.badge-spin-aurora::before,
+.badge-spin-aurora-plain::before {
+    animation-duration: 3.5s;
+}
+
+.badge-spin-danger::before,
+.badge-spin-danger-plain::before {
+    animation-duration: 2s;
+}
+
+.badge-spin-dual::before,
+.badge-spin-dual-plain::before {
+    animation-duration: 2.8s;
+}
+
+.badge-spin-neon::before,
+.badge-spin-neon-plain::before {
+    animation-duration: 2.2s;
+}
+
+/* ── GRADIENT ── */
+.badge-spin-gold::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, transparent 55deg,
+            #92610a 80deg, #d4a843 110deg, #f0cc5e 130deg,
+            #ffdf8b 140deg, #f0cc5e 150deg, #d4a843 170deg,
+            transparent 200deg, transparent 360deg);
+}
+
+.badge-spin-rainbow::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            #f87171, #fbbf24, #4ade80, #60a5fa, #a78bfa, #f472b6, #f87171);
+}
+
+.badge-spin-aurora::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, #7c4f05 35deg, #d4a843 65deg,
+            #7c3aed 130deg, #a78bfa 160deg, #c4b5fd 175deg,
+            #a78bfa 190deg, #7c3aed 220deg, #d4a843 285deg,
+            transparent 315deg, transparent 360deg);
+}
+
+.badge-spin-danger::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, transparent 45deg,
+            #7f1d1d 75deg, #dc2626 105deg, #f87171 125deg,
+            #fca5a5 135deg, #f87171 145deg, #dc2626 165deg,
+            transparent 195deg, transparent 360deg);
+}
+
+.badge-spin-dual::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg,
+            #92610a 25deg, #f0cc5e 45deg, #92610a 65deg,
+            transparent 95deg, transparent 155deg,
+            #5b21b6 180deg, #a78bfa 200deg, #c4b5fd 210deg,
+            #a78bfa 220deg, #5b21b6 240deg,
+            transparent 270deg, transparent 360deg);
+}
+
+.badge-spin-neon::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, transparent 35deg,
+            #065f46 60deg, #4ade80 90deg,
+            #22d3ee 140deg, #60a5fa 175deg,
+            #22d3ee 210deg, #4ade80 250deg,
+            #065f46 275deg, transparent 300deg, transparent 360deg);
+}
+
+/* ── PLAIN ── */
+.badge-spin-gold-plain::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, transparent 60deg,
+            #d4a843 85deg, #d4a843 275deg,
+            transparent 300deg, transparent 360deg);
+}
+
+.badge-spin-rainbow-plain::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            #f87171 0deg, #fbbf24 60deg, #4ade80 120deg,
+            #60a5fa 180deg, #a78bfa 240deg, #f87171 300deg, #f87171 360deg);
+}
+
+.badge-spin-aurora-plain::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, transparent 50deg,
+            #d4a843 75deg, #d4a843 155deg,
+            #a78bfa 185deg, #a78bfa 275deg,
+            transparent 305deg, transparent 360deg);
+}
+
+.badge-spin-danger-plain::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, transparent 60deg,
+            #dc2626 85deg, #dc2626 275deg,
+            transparent 300deg, transparent 360deg);
+}
+
+.badge-spin-dual-plain::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg,
+            #d4a843 30deg, #d4a843 90deg,
+            transparent 115deg, transparent 175deg,
+            #a78bfa 200deg, #a78bfa 270deg,
+            transparent 295deg, transparent 360deg);
+}
+
+.badge-spin-neon-plain::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, transparent 45deg,
+            #22d3ee 70deg, #22d3ee 290deg,
+            transparent 315deg, transparent 360deg);
+}
+
+@keyframes badge-conic-spin {
+    to {
+        --border-angle: 360deg;
+    }
+}
+
+/* ── BORDER PULSE ── */
+.badge-border-pulse {
+    animation: badge-border-pulse 2s ease-in-out infinite;
+}
+
+.badge-border-pulse-success {
+    animation: badge-border-pulse-success 2s ease-in-out infinite;
+}
+
+.badge-border-pulse-danger {
+    animation: badge-border-pulse-danger 1.8s ease-in-out infinite;
+}
+
+.badge-border-pulse-warning {
+    animation: badge-border-pulse-warning 2s ease-in-out infinite;
+}
+
+.badge-border-pulse-info {
+    animation: badge-border-pulse-info 2s ease-in-out infinite;
+}
+
+@keyframes badge-border-pulse {
+
+    0%,
+    100% {
+        border-color: rgba(212, 168, 67, 0.35);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #f0cc5e;
+        box-shadow: 0 0 10px rgba(212, 168, 67, 0.25);
+    }
+}
+
+@keyframes badge-border-pulse-success {
+
+    0%,
+    100% {
+        border-color: rgba(74, 222, 128, 0.28);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #4ade80;
+        box-shadow: 0 0 10px rgba(74, 222, 128, 0.22);
+    }
+}
+
+@keyframes badge-border-pulse-danger {
+
+    0%,
+    100% {
+        border-color: rgba(248, 113, 113, 0.28);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #f87171;
+        box-shadow: 0 0 10px rgba(248, 113, 113, 0.22);
+    }
+}
+
+@keyframes badge-border-pulse-warning {
+
+    0%,
+    100% {
+        border-color: rgba(251, 191, 36, 0.28);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #fbbf24;
+        box-shadow: 0 0 10px rgba(251, 191, 36, 0.22);
+    }
+}
+
+@keyframes badge-border-pulse-info {
+
+    0%,
+    100% {
+        border-color: rgba(96, 165, 250, 0.28);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #60a5fa;
+        box-shadow: 0 0 10px rgba(96, 165, 250, 0.22);
+    }
+}

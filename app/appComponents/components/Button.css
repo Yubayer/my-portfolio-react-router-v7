@@ -1,0 +1,1418 @@
+/* ── BASE ── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border: 1.5px solid transparent;
+    border-radius: var(--form-radius-md, 12px);
+    cursor: pointer;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    user-select: none;
+    text-decoration: none;
+    transition:
+        transform var(--form-duration, 140ms) var(--form-ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)),
+        box-shadow var(--form-duration, 140ms) var(--form-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+        background var(--form-duration, 140ms) var(--form-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+        border-color var(--form-duration, 140ms) var(--form-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+        opacity var(--form-duration, 140ms) var(--form-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+        color var(--form-duration, 140ms) var(--form-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+.btn:not(:disabled):hover {
+    /* transform: translateY(-2px); */
+}
+
+.btn:not(:disabled):active {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 80ms;
+}
+
+.btn:focus-visible {
+    box-shadow: var(--form-shadow-focus);
+}
+
+/* ── SIZES ── */
+.btn-xs {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 11.5px;
+    border-radius: var(--form-radius-xs, 6px);
+}
+
+.btn-sm {
+    height: 30px;
+    padding: 0 14px;
+    font-size: 12.5px;
+    border-radius: var(--form-radius-sm, 8px);
+}
+
+.btn-md {
+    height: 38px;
+    padding: 0 18px;
+}
+
+.btn-lg {
+    height: 46px;
+    padding: 0 24px;
+    font-size: 15px;
+    border-radius: var(--form-radius-lg, 16px);
+}
+
+.btn-xl {
+    height: 54px;
+    padding: 0 30px;
+    font-size: 16px;
+    border-radius: var(--form-radius-lg, 16px);
+}
+
+/* icon-only — square */
+.btn-icon {
+    padding: 0;
+}
+
+.btn-icon.btn-xs {
+    width: 28px;
+}
+
+.btn-icon.btn-sm {
+    width: 34px;
+}
+
+.btn-icon.btn-md {
+    width: 40px;
+}
+
+.btn-icon.btn-lg {
+    width: 48px;
+}
+
+.btn-icon.btn-xl {
+    width: 56px;
+}
+
+/* full width */
+.btn-full {
+    width: 100%;
+}
+
+/* pill */
+.btn-pill {
+    border-radius: var(--form-radius-pill, 999px);
+}
+
+/* ── VARIANTS ── */
+.btn-primary {
+    background: var(--form-accent);
+    border-color: var(--form-accent);
+    color: #0d0d10;
+}
+
+.btn-primary:not(:disabled):hover {
+    background: var(--form-accent-bright);
+    border-color: var(--form-accent-bright);
+    box-shadow: 0 6px 24px rgba(212, 168, 67, 0.32);
+}
+
+.btn-secondary {
+    background: #1c1c22;
+    border-color: var(--form-border);
+    color: var(--form-text-primary);
+}
+
+.btn-secondary:not(:disabled):hover {
+    background: #252530;
+    border-color: var(--form-border-hover);
+    box-shadow: var(--form-shadow-hover);
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: var(--form-accent);
+    color: var(--form-accent);
+}
+
+.btn-outline:not(:disabled):hover {
+    background: var(--form-accent-dim);
+    box-shadow: 0 4px 16px rgba(212, 168, 67, 0.15);
+}
+
+.btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--form-text-secondary);
+}
+
+.btn-ghost:not(:disabled):hover {
+    background: #1c1c22;
+    border-color: var(--form-border);
+    color: var(--form-text-primary);
+}
+
+.btn-danger {
+    background: var(--form-error-bg);
+    border-color: var(--form-error-border);
+    color: var(--form-error-text);
+}
+
+.btn-danger:not(:disabled):hover {
+    background: rgba(248, 113, 113, 0.15);
+    border-color: rgba(248, 113, 113, 0.50);
+    box-shadow: var(--form-shadow-error);
+}
+
+.btn-success {
+    background: var(--form-success-bg);
+    border-color: var(--form-success-border);
+    color: var(--form-success-text);
+}
+
+.btn-success:not(:disabled):hover {
+    background: rgba(74, 222, 128, 0.14);
+    border-color: rgba(74, 222, 128, 0.40);
+    box-shadow: 0 4px 16px rgba(74, 222, 128, 0.14);
+}
+
+.btn-info {
+    background: var(--form-info-bg);
+    border-color: var(--form-info-border);
+    color: var(--form-info-text);
+}
+
+.btn-info:not(:disabled):hover {
+    background: rgba(167, 139, 250, 0.14);
+    border-color: rgba(167, 139, 250, 0.35);
+    box-shadow: 0 4px 16px rgba(167, 139, 250, 0.14);
+}
+
+.btn-warning {
+    background: var(--form-warning-bg);
+    border-color: var(--form-warning-border);
+    color: var(--form-warning-text);
+}
+
+.btn-warning:not(:disabled):hover {
+    background: rgba(251, 191, 36, 0.14);
+    border-color: rgba(251, 191, 36, 0.40);
+    box-shadow: 0 4px 16px rgba(251, 191, 36, 0.14);
+}
+
+/* solid fill variants */
+.btn-solid-primary {
+    background: var(--form-accent);
+    border-color: var(--form-accent);
+    color: #0d0d10;
+}
+
+.btn-solid-primary:not(:disabled):hover {
+    background: var(--form-accent-bright);
+    box-shadow: 0 8px 28px rgba(212, 168, 67, 0.38);
+}
+
+.btn-solid-danger {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #fff1f1;
+}
+
+.btn-solid-danger:not(:disabled):hover {
+    background: #ef4444;
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35);
+}
+
+.btn-solid-success {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #f0fdf4;
+}
+
+.btn-solid-success:not(:disabled):hover {
+    background: #22c55e;
+    box-shadow: 0 6px 20px rgba(22, 163, 74, 0.32);
+}
+
+/* gradient variant — base/legacy (gold) */
+.btn-gradient,
+.btn-gradient-gold {
+    background: linear-gradient(135deg, var(--gold-deep, #b88622) 0%, var(--gold, #d4a843) 50%, var(--gold-light, #f0cc5e) 100%);
+    border-color: transparent;
+    color: #0d0d10;
+    background-size: 200% 200%;
+    animation: btn-gradient-shift 3s ease infinite;
+}
+
+.btn-gradient:not(:disabled):hover,
+.btn-gradient-gold:not(:disabled):hover {
+    box-shadow: 0 8px 28px rgba(212, 168, 67, 0.38);
+}
+
+/* gradient: fire — orange→red→crimson, warm CTA */
+.btn-gradient-fire {
+    background: linear-gradient(135deg, #fb923c 0%, #ef4444 50%, #b91c1c 100%);
+    border-color: transparent;
+    color: #fff7ed;
+    background-size: 200% 200%;
+    animation: btn-gradient-shift 3.2s ease infinite;
+}
+
+.btn-gradient-fire:not(:disabled):hover {
+    box-shadow: 0 8px 28px rgba(239, 68, 68, 0.40);
+}
+
+/* gradient: nature — green→emerald→teal */
+.btn-gradient-nature {
+    background: linear-gradient(135deg, #84cc16 0%, #10b981 50%, #0d9488 100%);
+    border-color: transparent;
+    color: #f0fdf4;
+    background-size: 200% 200%;
+    animation: btn-gradient-shift 3.4s ease infinite;
+}
+
+.btn-gradient-nature:not(:disabled):hover {
+    box-shadow: 0 8px 28px rgba(16, 185, 129, 0.40);
+}
+
+/* gradient: ocean — sky→blue→indigo */
+.btn-gradient-ocean {
+    background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 50%, #6366f1 100%);
+    border-color: transparent;
+    color: #eff6ff;
+    background-size: 200% 200%;
+    animation: btn-gradient-shift 3.4s ease infinite;
+}
+
+.btn-gradient-ocean:not(:disabled):hover {
+    box-shadow: 0 8px 28px rgba(59, 130, 246, 0.40);
+}
+
+/* gradient: rainbow — full spectrum sweep */
+.btn-gradient-rainbow {
+    background: linear-gradient(135deg,
+            #f43f5e 0%,
+            #f59e0b 20%,
+            #84cc16 40%,
+            #06b6d4 60%,
+            #6366f1 80%,
+            #a855f7 100%);
+    border-color: transparent;
+    color: #ffffff;
+    background-size: 300% 300%;
+    animation: btn-gradient-shift 5s ease infinite;
+}
+
+.btn-gradient-rainbow:not(:disabled):hover {
+    box-shadow: 0 8px 28px rgba(168, 85, 247, 0.40);
+}
+
+/* gradient: rose — pink→fuchsia→violet */
+.btn-gradient-rose {
+    background: linear-gradient(135deg, #f472b6 0%, #ec4899 50%, #a855f7 100%);
+    border-color: transparent;
+    color: #fdf2f8;
+    background-size: 200% 200%;
+    animation: btn-gradient-shift 3.4s ease infinite;
+}
+
+.btn-gradient-rose:not(:disabled):hover {
+    box-shadow: 0 8px 28px rgba(236, 72, 153, 0.40);
+}
+
+/* gradient: silver — cool metallic */
+.btn-gradient-silver {
+    background: linear-gradient(135deg, #94a3b8 0%, #cbd5e1 50%, #e2e8f0 100%);
+    border-color: transparent;
+    color: #0f172a;
+    background-size: 200% 200%;
+    animation: btn-gradient-shift 3.4s ease infinite;
+}
+
+.btn-gradient-silver:not(:disabled):hover {
+    box-shadow: 0 8px 28px rgba(148, 163, 184, 0.40);
+}
+
+/* ════════════════════════════════════════════════════════════
+   OUTLINE GRADIENT VARIANTS
+   Transparent background, animated gradient border, matching
+   gradient text color (mirrors Badge's gradient palette).
+
+   Implementation: 1.5px solid transparent border + double-
+   background trick. The inner background-clip:padding-box keeps
+   the panel transparent; the outer background-clip:border-box
+   paints the conic/linear gradient onto the border area only.
+   The conic gradient rotates via --border-angle (registered via
+   @property for animatable angles).
+════════════════════════════════════════════════════════════ */
+
+@property --btn-border-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+/* shared base for all outline-gradient variants */
+.btn-outline-gradient-gold,
+.btn-outline-gradient-fire,
+.btn-outline-gradient-nature,
+.btn-outline-gradient-ocean,
+.btn-outline-gradient-rainbow,
+.btn-outline-gradient-rose,
+.btn-outline-gradient-silver,
+.btn-outline-gradient-aurora {
+    background: transparent;
+    border: 1.5px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+    isolation: isolate;
+}
+
+.btn-outline-gradient-gold::before,
+.btn-outline-gradient-fire::before,
+.btn-outline-gradient-nature::before,
+.btn-outline-gradient-ocean::before,
+.btn-outline-gradient-rainbow::before,
+.btn-outline-gradient-rose::before,
+.btn-outline-gradient-silver::before,
+.btn-outline-gradient-aurora::before {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    border-radius: inherit;
+    padding: 1.5px;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+    animation: btn-border-rotate 4s linear infinite;
+}
+
+@keyframes btn-border-rotate {
+    to {
+        --btn-border-angle: 360deg;
+    }
+}
+
+/* outline: gold — soft amber flow */
+.btn-outline-gradient-gold {
+    color: var(--form-accent-bright, #f0cc5e);
+}
+
+.btn-outline-gradient-gold::before {
+    background: conic-gradient(from var(--btn-border-angle, 0deg),
+            rgba(212, 168, 67, 0.3),
+            rgba(232, 192, 96, 1),
+            rgba(240, 204, 94, 1),
+            rgba(212, 168, 67, 0.3));
+    animation-duration: 2.5s;
+}
+
+.btn-outline-gradient-gold:not(:disabled):hover {
+    background: rgba(212, 168, 67, 0.06);
+    box-shadow: 0 4px 16px rgba(212, 168, 67, 0.18);
+}
+
+/* outline: fire — red → orange */
+.btn-outline-gradient-fire {
+    color: #fca5a5;
+}
+
+.btn-outline-gradient-fire::before {
+    background: conic-gradient(from var(--btn-border-angle, 0deg),
+            rgba(239, 68, 68, 0.3),
+            rgba(251, 146, 60, 1),
+            rgba(239, 68, 68, 1),
+            rgba(239, 68, 68, 0.3));
+    animation-duration: 2.8s;
+}
+
+.btn-outline-gradient-fire:not(:disabled):hover {
+    background: rgba(239, 68, 68, 0.06);
+    box-shadow: 0 4px 16px rgba(251, 146, 60, 0.20);
+}
+
+/* outline: nature — green → teal */
+.btn-outline-gradient-nature {
+    color: #6ee7b7;
+}
+
+.btn-outline-gradient-nature::before {
+    background: conic-gradient(from var(--btn-border-angle, 0deg),
+            rgba(74, 222, 128, 0.3),
+            rgba(52, 211, 153, 1),
+            rgba(74, 222, 128, 1),
+            rgba(74, 222, 128, 0.3));
+    animation-duration: 3s;
+}
+
+.btn-outline-gradient-nature:not(:disabled):hover {
+    background: rgba(74, 222, 128, 0.06);
+    box-shadow: 0 4px 16px rgba(74, 222, 128, 0.20);
+}
+
+/* outline: ocean — cyan → blue */
+.btn-outline-gradient-ocean {
+    color: #7dd3fc;
+}
+
+.btn-outline-gradient-ocean::before {
+    background: conic-gradient(from var(--btn-border-angle, 0deg),
+            rgba(6, 182, 212, 0.3),
+            rgba(96, 165, 250, 1),
+            rgba(6, 182, 212, 1),
+            rgba(6, 182, 212, 0.3));
+    animation-duration: 3s;
+}
+
+.btn-outline-gradient-ocean:not(:disabled):hover {
+    background: rgba(96, 165, 250, 0.06);
+    box-shadow: 0 4px 16px rgba(96, 165, 250, 0.20);
+}
+
+/* outline: rainbow — full spectrum */
+.btn-outline-gradient-rainbow {
+    color: #e2e8f0;
+}
+
+.btn-outline-gradient-rainbow::before {
+    background: conic-gradient(from var(--btn-border-angle, 0deg),
+            #f43f5e,
+            #f59e0b,
+            #84cc16,
+            #06b6d4,
+            #6366f1,
+            #a855f7,
+            #f43f5e);
+    animation-duration: 4s;
+}
+
+.btn-outline-gradient-rainbow:not(:disabled):hover {
+    background: rgba(167, 139, 250, 0.06);
+    box-shadow: 0 4px 16px rgba(167, 139, 250, 0.20);
+}
+
+/* outline: rose — pink → fuchsia */
+.btn-outline-gradient-rose {
+    color: #fda4af;
+}
+
+.btn-outline-gradient-rose::before {
+    background: conic-gradient(from var(--btn-border-angle, 0deg),
+            rgba(244, 114, 182, 0.3),
+            rgba(251, 113, 133, 1),
+            rgba(244, 114, 182, 1),
+            rgba(244, 114, 182, 0.3));
+    animation-duration: 3s;
+}
+
+.btn-outline-gradient-rose:not(:disabled):hover {
+    background: rgba(244, 114, 182, 0.06);
+    box-shadow: 0 4px 16px rgba(244, 114, 182, 0.20);
+}
+
+/* outline: silver — chrome shimmer */
+.btn-outline-gradient-silver {
+    color: #cbd5e1;
+}
+
+.btn-outline-gradient-silver::before {
+    background: conic-gradient(from var(--btn-border-angle, 0deg),
+            rgba(148, 163, 184, 0.3),
+            rgba(226, 232, 240, 1),
+            rgba(148, 163, 184, 1),
+            rgba(148, 163, 184, 0.3));
+    animation-duration: 3s;
+}
+
+.btn-outline-gradient-silver:not(:disabled):hover {
+    background: rgba(203, 213, 225, 0.06);
+    box-shadow: 0 4px 16px rgba(203, 213, 225, 0.18);
+}
+
+/* outline: aurora — gold + purple (matches Badge's base `gradient`) */
+.btn-outline-gradient-aurora {
+    color: #c4b5fd;
+}
+
+.btn-outline-gradient-aurora::before {
+    background: conic-gradient(from var(--btn-border-angle, 0deg),
+            rgba(212, 168, 67, 0.3),
+            rgba(167, 139, 250, 1),
+            rgba(212, 168, 67, 1),
+            rgba(212, 168, 67, 0.3));
+    animation-duration: 3s;
+}
+
+.btn-outline-gradient-aurora:not(:disabled):hover {
+    background: rgba(167, 139, 250, 0.06);
+    box-shadow: 0 4px 16px rgba(167, 139, 250, 0.20);
+}
+
+@keyframes btn-gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ── DISABLED ── */
+.btn:disabled {
+    opacity: var(--form-disabled-opacity, 0.40);
+    cursor: var(--form-disabled-cursor, not-allowed);
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* ── LOADING ── */
+.btn-loading {
+    pointer-events: none;
+    cursor: wait;
+}
+
+.btn-loading .btn-label {
+    opacity: 0.55;
+}
+
+/* pulse ring on primary loading */
+.btn-pulse::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    border: 1.5px solid var(--form-accent);
+    opacity: 0;
+    animation: btn-pulse-ring 1.6s ease-out infinite;
+}
+
+/* shimmer sweep */
+.btn-shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+    animation: btn-shimmer-sweep 1.4s ease-in-out infinite;
+}
+
+/* ── BORDER ANIMATIONS ── */
+.btn-border-pulse {
+    animation: btn-border-pulse 2s ease-in-out infinite;
+}
+
+.btn-border-pulse-success {
+    animation: btn-border-pulse-success 2s ease-in-out infinite;
+}
+
+.btn-border-pulse-danger {
+    animation: btn-border-pulse-danger 1.8s ease-in-out infinite;
+}
+
+.btn-border-pulse-warning {
+    animation: btn-border-pulse-warning 2s ease-in-out infinite;
+}
+
+.btn-border-pulse-info {
+    animation: btn-border-pulse-info 2s ease-in-out infinite;
+}
+
+@keyframes btn-border-pulse {
+
+    0%,
+    100% {
+        border-color: rgba(212, 168, 67, 0.35);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--form-accent-bright);
+        box-shadow: 0 0 14px rgba(212, 168, 67, 0.30);
+    }
+}
+
+@keyframes btn-border-pulse-success {
+
+    0%,
+    100% {
+        border-color: var(--form-success-border);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--form-success-text);
+        box-shadow: 0 0 14px rgba(74, 222, 128, 0.28);
+    }
+}
+
+@keyframes btn-border-pulse-danger {
+
+    0%,
+    100% {
+        border-color: var(--form-error-border);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--form-error-text);
+        box-shadow: 0 0 14px rgba(248, 113, 113, 0.28);
+    }
+}
+
+@keyframes btn-border-pulse-warning {
+
+    0%,
+    100% {
+        border-color: var(--form-warning-border);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--form-warning-text);
+        box-shadow: 0 0 14px rgba(251, 191, 36, 0.28);
+    }
+}
+
+@keyframes btn-border-pulse-info {
+
+    0%,
+    100% {
+        border-color: var(--form-info-border);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--form-info-text);
+        box-shadow: 0 0 14px rgba(96, 165, 250, 0.28);
+    }
+}
+
+/* spinning gradient border */
+.btn-border-spin,
+.btn-border-spin-aurora,
+.btn-border-spin-danger {
+    overflow: visible;
+    border-color: transparent;
+}
+
+.btn-border-spin::before,
+.btn-border-spin-aurora::before,
+.btn-border-spin-danger::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 20%,
+            var(--gold, #d4a843) 40%,
+            var(--gold-light, #f0cc5e) 50%,
+            var(--gold, #d4a843) 60%,
+            transparent 80%);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: btn-border-spin 2.4s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.btn-border-spin-aurora::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 15%,
+            var(--gold-deep, #b88622) 35%,
+            var(--purple, #a78bfa) 50%,
+            var(--gold-deep, #b88622) 65%,
+            transparent 85%);
+}
+
+.btn-border-spin-danger::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 20%,
+            var(--danger, #f87171) 40%,
+            rgba(255, 180, 180, 0.9) 50%,
+            var(--danger, #f87171) 60%,
+            transparent 80%);
+    animation-duration: 1.8s;
+}
+
+@keyframes btn-border-spin {
+    to {
+        --border-angle: 360deg;
+    }
+}
+
+/* ── ENTRY ANIMATIONS ── */
+.btn-fade-in {
+    animation: btn-fade-in var(--dur-normal, 220ms) var(--ease-out, cubic-bezier(0, 0, 0.2, 1)) both;
+}
+
+.btn-slide-up {
+    animation: btn-slide-up var(--dur-normal, 220ms) var(--ease-snap, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.btn-pop {
+    animation: btn-pop var(--dur-normal, 220ms) var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+}
+
+@keyframes btn-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes btn-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes btn-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.88);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* float hover effect */
+.btn-float:not(:disabled):hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ── SPINNER ── */
+.btn-spinner {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    border-top-color: currentColor;
+    animation: btn-spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+.btn-primary .btn-spinner,
+.btn-gradient .btn-spinner,
+.btn-solid-primary .btn-spinner {
+    border: 2px solid rgba(13, 13, 16, 0.18);
+    border-top-color: #0d0d10;
+}
+
+.btn-lg .btn-spinner,
+.btn-xl .btn-spinner {
+    width: 18px;
+    height: 18px;
+}
+
+/* ── DOTS ── */
+.btn-dots {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
+}
+
+.btn-dots span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: btn-dot-bounce 1.1s ease-in-out infinite;
+}
+
+.btn-dots span:nth-child(2) {
+    animation-delay: 0.18s;
+}
+
+.btn-dots span:nth-child(3) {
+    animation-delay: 0.36s;
+}
+
+/* ── BADGE / NOTIFICATION COUNT ── */
+.btn-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: var(--form-radius-pill, 999px);
+    background: var(--form-error-text);
+    color: #0d0d10;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #0d0d10;
+    pointer-events: none;
+}
+
+/* ── ICON SLOT ── */
+.btn-icon-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn-icon-slot svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2;
+}
+
+.btn-lg .btn-icon-slot svg,
+.btn-xl .btn-icon-slot svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ── BUTTON GROUP ──
+ * Five variants, all set via .btn-group--<variant>:
+ *
+ *   default   — bordered segmented control with shared borders.
+ *               Container forces flat edges; button colors preserved.
+ *
+ *   pill      — opinionated rounded pill container with gold-tinted active
+ *               state. STRIPS the child Button's own variant styles so the
+ *               group has a unified look (use this for All/Unread filter rows).
+ *
+ *   segmented — frosted dark-glass tab bar. ONLY adds the container chrome;
+ *               child Buttons keep their own variant styling (gradient-gold
+ *               stays gradient-gold inside this group).
+ *
+ *   spaced    — invisible container, just sets a gap. Each button keeps its
+ *               full personality (variant, pill, shape). Pure layout.
+ *
+ *   card      — elevated bordered card surface, used for action groups in
+ *               toolbars. Buttons keep their own variant styling, padded
+ *               container with subtle shadow.
+ *
+ * Highlight a child Button with className="active" (pill auto-styles it;
+ * other variants let your variant choice handle the visual emphasis).
+ */
+.btn-group {
+    display: inline-flex;
+    align-items: center;
+}
+
+/* ── default: bordered segmented (legacy, sharp dividers) ── */
+.btn-group--default {
+    border-radius: var(--form-radius-md, 12px);
+    overflow: hidden;
+    border: 1.5px solid var(--form-border);
+}
+
+.btn-group--default .btn {
+    border-radius: 0;
+    border: none;
+    border-right: 1px solid var(--form-border);
+}
+
+.btn-group--default .btn:last-child {
+    border-right: none;
+}
+
+.btn-group--default .btn.active {
+    background: var(--form-accent-dim);
+    color: var(--form-accent-bright);
+}
+
+/* ── pill: gold-bordered rounded container with override styling ──
+ * NOTE: this variant intentionally strips child Button variant styles
+ * so the row looks unified (matches the All/Unread/Read screenshot).
+ * Use `spaced` or `segmented` if you want each Button's variant preserved.
+ */
+.btn-group--pill {
+    padding: 6px;
+    border-radius: var(--form-radius-pill, 999px);
+    background: rgba(20, 20, 26, 0.6);
+    border: 1px solid rgba(212, 168, 67, 0.18);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.03),
+        0 2px 12px rgba(0, 0, 0, 0.4);
+    gap: 2px;
+}
+
+.btn-group--pill .btn {
+    border-radius: var(--form-radius-pill, 999px);
+    border: 1.5px solid transparent;
+    background: transparent;
+    color: var(--form-text-secondary);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 12px;
+    transition:
+        background 180ms var(--form-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+        color 180ms var(--form-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+        border-color 180ms var(--form-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+.btn-group--pill .btn:not(:disabled):hover {
+    color: var(--form-text-primary);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.btn-group--pill .btn.active {
+    background: rgba(212, 168, 67, 0.12);
+    border-color: rgba(212, 168, 67, 0.45);
+    color: var(--form-accent-bright);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 1px 4px rgba(212, 168, 67, 0.2);
+}
+
+/* ── segmented: frosted dark tab bar — preserves child Button styles ── */
+.btn-group--segmented {
+    padding: 4px;
+    border-radius: var(--form-radius-md, 12px);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--form-border);
+    backdrop-filter: blur(8px);
+    gap: 4px;
+}
+
+/* No .btn-group--segmented .btn { ... } block on purpose:
+   child Buttons keep their own variant/size/border-radius. */
+
+/* ── spaced: pure layout, no container chrome ── */
+.btn-group--spaced {
+    gap: 8px;
+}
+
+/* ── card: elevated bordered surface, padded ── */
+.btn-group--card {
+    padding: 10px;
+    gap: 6px;
+    border-radius: var(--form-radius-md, 12px);
+    background: rgba(28, 28, 34, 0.6);
+    border: 1px solid var(--form-border);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.02),
+        0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ── count chip — used inside group buttons for a label-styled number ── */
+.btn-group-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    margin-left: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--form-text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+.btn-group--pill .btn.active .btn-group-count {
+    background: rgba(212, 168, 67, 0.30);
+    color: var(--form-accent-bright);
+}
+
+/* ── vertical orientation (works with every variant) ── */
+.btn-group-vertical {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.btn-group-vertical.btn-group--default .btn {
+    border-right: none;
+    border-bottom: 1px solid var(--form-border);
+    width: 100%;
+    justify-content: flex-start;
+}
+
+.btn-group-vertical.btn-group--default .btn:last-child {
+    border-bottom: none;
+}
+
+.btn-group-vertical.btn-group--pill .btn {
+    width: 100%;
+    justify-content: flex-start;
+}
+
+.btn-group-vertical.btn-group--segmented .btn,
+.btn-group-vertical.btn-group--spaced .btn,
+.btn-group-vertical.btn-group--card .btn {
+    width: 100%;
+}
+
+/* ── KEYFRAMES ── */
+@keyframes btn-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes btn-dot-bounce {
+
+    0%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes btn-pulse-ring {
+    0% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.12);
+    }
+}
+
+@keyframes btn-shimmer-sweep {
+    0% {
+        left: -60%;
+    }
+
+    100% {
+        left: 120%;
+    }
+}
+
+
+
+
+/* ════════════════════════════════════════════════════════════
+   BORDER SPIN ANIMATIONS
+   Technique:
+     1. element border: 1.5px solid transparent
+     2. ::before  inset:-1.5px  z-index:-2  → conic gradient ring
+     3. ::after   inset:0       z-index:-1  → solid bg fill covers the inside
+        (background matches element bg so only the 1.5px ring shows)
+   Result: only the border strip animates, bg/text untouched.
+   Two modes per color:
+     gradient → btn-spin-{color}       (comet with fade)
+     plain    → btn-spin-{color}-plain (solid arc, no fade)
+════════════════════════════════════════════════════════════ */
+
+[class*="btn-spin-"] {
+    border: 1.5px solid transparent !important;
+    background-clip: border-box;
+}
+
+[class*="btn-spin-"]::before {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    border-radius: inherit;
+    z-index: -2;
+    animation: btn-conic-spin linear infinite;
+}
+
+[class*="btn-spin-"]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: -1;
+    background: var(--btn-inner-bg, #141418);
+}
+
+/* Per-variant inner bg — must match each variant's background */
+.btn-primary[class*="btn-spin-"]::after,
+.btn-solid-primary[class*="btn-spin-"]::after {
+    --btn-inner-bg: var(--form-accent);
+}
+
+.btn-secondary[class*="btn-spin-"]::after {
+    --btn-inner-bg: #1c1c22;
+}
+
+.btn-outline[class*="btn-spin-"]::after,
+.btn-ghost[class*="btn-spin-"]::after {
+    --btn-inner-bg: transparent;
+}
+
+.btn-danger[class*="btn-spin-"]::after {
+    --btn-inner-bg: var(--form-error-bg);
+}
+
+.btn-success[class*="btn-spin-"]::after {
+    --btn-inner-bg: var(--form-success-bg);
+}
+
+.btn-info[class*="btn-spin-"]::after {
+    --btn-inner-bg: var(--form-info-bg);
+}
+
+.btn-warning[class*="btn-spin-"]::after {
+    --btn-inner-bg: var(--form-warning-bg);
+}
+
+.btn-solid-danger[class*="btn-spin-"]::after {
+    --btn-inner-bg: #dc2626;
+}
+
+.btn-solid-success[class*="btn-spin-"]::after {
+    --btn-inner-bg: #16a34a;
+}
+
+/* duration per color */
+.btn-spin-gold::before,
+.btn-spin-gold-plain::before {
+    animation-duration: 2.4s;
+}
+
+.btn-spin-rainbow::before,
+.btn-spin-rainbow-plain::before {
+    animation-duration: 3s;
+}
+
+.btn-spin-aurora::before,
+.btn-spin-aurora-plain::before {
+    animation-duration: 3.5s;
+}
+
+.btn-spin-danger::before,
+.btn-spin-danger-plain::before {
+    animation-duration: 2s;
+}
+
+.btn-spin-dual::before,
+.btn-spin-dual-plain::before {
+    animation-duration: 2.8s;
+}
+
+.btn-spin-neon::before,
+.btn-spin-neon-plain::before {
+    animation-duration: 2.2s;
+}
+
+/* ── GRADIENT (comet with fade tail) ── */
+.btn-spin-gold::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, transparent 55deg,
+            #92610a 80deg, #d4a843 110deg, #f0cc5e 130deg,
+            #ffdf8b 140deg, #f0cc5e 150deg, #d4a843 170deg,
+            transparent 200deg, transparent 360deg);
+}
+
+.btn-spin-rainbow::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            #f87171, #fbbf24, #4ade80, #60a5fa, #a78bfa, #f472b6, #f87171);
+}
+
+.btn-spin-aurora::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, #7c4f05 35deg, #d4a843 65deg,
+            #7c3aed 130deg, #a78bfa 160deg, #c4b5fd 175deg,
+            #a78bfa 190deg, #7c3aed 220deg, #d4a843 285deg,
+            transparent 315deg, transparent 360deg);
+}
+
+.btn-spin-danger::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, transparent 45deg,
+            #7f1d1d 75deg, #dc2626 105deg, #f87171 125deg,
+            #fca5a5 135deg, #f87171 145deg, #dc2626 165deg,
+            transparent 195deg, transparent 360deg);
+}
+
+.btn-spin-dual::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg,
+            #92610a 25deg, #f0cc5e 45deg, #92610a 65deg,
+            transparent 95deg, transparent 155deg,
+            #5b21b6 180deg, #a78bfa 200deg, #c4b5fd 210deg,
+            #a78bfa 220deg, #5b21b6 240deg,
+            transparent 270deg, transparent 360deg);
+}
+
+.btn-spin-neon::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, transparent 35deg,
+            #065f46 60deg, #4ade80 90deg,
+            #22d3ee 140deg, #60a5fa 175deg,
+            #22d3ee 210deg, #4ade80 250deg,
+            #065f46 275deg, transparent 300deg, transparent 360deg);
+}
+
+/* ── PLAIN (solid arc, sharp edges) ── */
+.btn-spin-gold-plain::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, transparent 60deg,
+            #d4a843 85deg, #d4a843 275deg,
+            transparent 300deg, transparent 360deg);
+}
+
+.btn-spin-rainbow-plain::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            #f87171 0deg, #fbbf24 60deg, #4ade80 120deg,
+            #60a5fa 180deg, #a78bfa 240deg, #f87171 300deg, #f87171 360deg);
+}
+
+.btn-spin-aurora-plain::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, transparent 50deg,
+            #d4a843 75deg, #d4a843 155deg,
+            #a78bfa 185deg, #a78bfa 275deg,
+            transparent 305deg, transparent 360deg);
+}
+
+.btn-spin-danger-plain::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, transparent 60deg,
+            #dc2626 85deg, #dc2626 275deg,
+            transparent 300deg, transparent 360deg);
+}
+
+.btn-spin-dual-plain::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg,
+            #d4a843 30deg, #d4a843 90deg,
+            transparent 115deg, transparent 175deg,
+            #a78bfa 200deg, #a78bfa 270deg,
+            transparent 295deg, transparent 360deg);
+}
+
+.btn-spin-neon-plain::before {
+    background: conic-gradient(from var(--border-angle, 0deg),
+            transparent 0deg, transparent 45deg,
+            #22d3ee 70deg, #22d3ee 290deg,
+            transparent 315deg, transparent 360deg);
+}
+
+@keyframes btn-conic-spin {
+    to {
+        --border-angle: 360deg;
+    }
+}
+
+/* ── BORDER PULSE ── */
+.btn-border-pulse {
+    animation: btn-border-pulse 2s ease-in-out infinite;
+}
+
+.btn-border-pulse-success {
+    animation: btn-border-pulse-success 2s ease-in-out infinite;
+}
+
+.btn-border-pulse-danger {
+    animation: btn-border-pulse-danger 1.8s ease-in-out infinite;
+}
+
+.btn-border-pulse-warning {
+    animation: btn-border-pulse-warning 2s ease-in-out infinite;
+}
+
+.btn-border-pulse-info {
+    animation: btn-border-pulse-info 2s ease-in-out infinite;
+}
+
+@keyframes btn-border-pulse {
+
+    0%,
+    100% {
+        border-color: rgba(212, 168, 67, 0.35);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #f0cc5e;
+        box-shadow: 0 0 14px rgba(212, 168, 67, 0.28);
+    }
+}
+
+@keyframes btn-border-pulse-success {
+
+    0%,
+    100% {
+        border-color: rgba(74, 222, 128, 0.28);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #4ade80;
+        box-shadow: 0 0 14px rgba(74, 222, 128, 0.25);
+    }
+}
+
+@keyframes btn-border-pulse-danger {
+
+    0%,
+    100% {
+        border-color: rgba(248, 113, 113, 0.28);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #f87171;
+        box-shadow: 0 0 14px rgba(248, 113, 113, 0.25);
+    }
+}
+
+@keyframes btn-border-pulse-warning {
+
+    0%,
+    100% {
+        border-color: rgba(251, 191, 36, 0.28);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #fbbf24;
+        box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
+    }
+}
+
+@keyframes btn-border-pulse-info {
+
+    0%,
+    100% {
+        border-color: rgba(96, 165, 250, 0.28);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #60a5fa;
+        box-shadow: 0 0 14px rgba(96, 165, 250, 0.25);
+    }
+}

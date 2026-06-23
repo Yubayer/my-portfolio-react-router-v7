@@ -1,0 +1,468 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   sidebar.css
+   Dashboard sidebar component styles.
+   Import only in: app/dashboardComponents/Sidebar/index.jsx
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Sidebar shell
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--ds-sidebar-w, 260px);
+    background: var(--ds-bg-sidebar, #0f0f16);
+    border-right: 1px solid var(--ds-border, rgba(255, 255, 255, 0.06));
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow: hidden;
+    animation: sidebarIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sidebarIn {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Right edge gold shimmer */
+.ds-sidebar::after {
+    content: '';
+    position: absolute;
+    top: 30%;
+    right: -1px;
+    width: 1px;
+    height: 40%;
+    background: linear-gradient(to bottom, transparent, #c9a84c, transparent);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Brand / Logo
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 1.25rem;
+    height: 60px;
+    border-bottom: 1px solid var(--ds-border, rgba(255, 255, 255, 0.06));
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: opacity 0.2s;
+}
+
+.ds-brand:hover {
+    opacity: 0.85;
+}
+
+.ds-brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #1e1e28, #15151e);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c9a84c;
+    flex-shrink: 0;
+    box-shadow: 0 0 16px rgba(201, 168, 76, 0.1);
+    transition: box-shadow 0.2s;
+}
+
+.ds-brand:hover .ds-brand-icon {
+    box-shadow: 0 0 28px rgba(201, 168, 76, 0.25);
+}
+
+.ds-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.ds-brand-name {
+    font-family: 'Oxanium', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #e4e4e8;
+    letter-spacing: 0.02em;
+}
+
+.ds-brand-tag {
+    font-size: 0.6rem;
+    color: #6b6b7a;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Nav scroll area
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-nav {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 1rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    scrollbar-width: none;
+}
+
+.ds-nav::-webkit-scrollbar {
+    display: none;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Section label
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-nav-section {
+    font-size: 0.6rem;
+    font-family: 'Oxanium', monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #3a3a48;
+    padding: 0.75rem 0.625rem 0.375rem;
+    margin-top: 0.25rem;
+}
+
+.ds-nav-section:first-child {
+    margin-top: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Nav item
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #6b6b7a;
+    font-size: 0.825rem;
+    position: relative;
+    border: 1px solid transparent;
+    opacity: 0;
+    animation: navItemIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes navItemIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.ds-nav-item:hover {
+    color: #e4e4e8;
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.06);
+    transform: translateX(2px);
+}
+
+.ds-nav-item.active {
+    color: #d4a94f;
+    background: rgba(201, 168, 76, 0.1);
+    border-color: rgba(201, 168, 76, 0.22);
+    font-weight: 500;
+}
+
+/* Active left indicator */
+.ds-nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: -0.75rem;
+    top: 20%;
+    bottom: 20%;
+    width: 2px;
+    background: #c9a84c;
+    border-radius: 0 2px 2px 0;
+    box-shadow: 0 0 8px #c9a84c;
+}
+
+.ds-nav-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.ds-nav-item:hover .ds-nav-icon,
+.ds-nav-item.active .ds-nav-icon {
+    opacity: 1;
+}
+
+.ds-nav-label {
+    flex: 1;
+}
+
+/* Badge */
+.ds-nav-badge {
+    font-size: 0.6rem;
+    font-family: 'Oxanium', monospace;
+    font-weight: 600;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    min-width: 18px;
+    text-align: center;
+}
+
+.ds-nav-badge--red {
+    background: rgba(248, 113, 113, 0.12);
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.25);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Nested nav group
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-nav-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.ds-nav-group-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 9px;
+    color: #6b6b7a;
+    font-size: 0.825rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    opacity: 0;
+    animation: navItemIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.ds-nav-group-trigger:hover {
+    color: #e4e4e8;
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+.ds-nav-group-trigger.open {
+    color: #e4e4e8;
+}
+
+.ds-nav-chevron {
+    margin-left: auto;
+    width: 14px;
+    height: 14px;
+    opacity: 0.4;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+    flex-shrink: 0;
+}
+
+.ds-nav-group-trigger.open .ds-nav-chevron {
+    transform: rotate(180deg);
+    opacity: 1;
+}
+
+/* Collapsible children */
+.ds-nav-children {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition:
+        max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease;
+}
+
+.ds-nav-children.open {
+    max-height: 400px;
+    opacity: 1;
+}
+
+.ds-nav-child {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.75rem 0.5rem 2.625rem;
+    border-radius: 7px;
+    text-decoration: none;
+    color: #6b6b7a;
+    font-size: 0.78rem;
+    position: relative;
+    transition: color 0.2s, background 0.2s;
+}
+
+.ds-nav-child::before {
+    content: '';
+    position: absolute;
+    left: 1.5rem;
+    top: 50%;
+    width: 6px;
+    height: 1px;
+    background: #3a3a48;
+    transition: background 0.2s;
+}
+
+.ds-nav-child:hover {
+    color: #e4e4e8;
+}
+
+.ds-nav-child:hover::before {
+    background: #c9a84c;
+}
+
+.ds-nav-child.active {
+    color: #d4a94f;
+    background: rgba(201, 168, 76, 0.08);
+}
+
+.ds-nav-child.active::before {
+    background: #c9a84c;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Sidebar footer — user info + logout
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-sidebar-footer {
+    padding: 0.875rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    flex-shrink: 0;
+}
+
+.ds-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.ds-user:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+.ds-user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(201, 168, 76, 0.12);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Oxanium', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #c9a84c;
+    flex-shrink: 0;
+}
+
+.ds-user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ds-user-name {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #e4e4e8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ds-user-role {
+    font-size: 0.65rem;
+    color: #6b6b7a;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: 'Oxanium', monospace;
+}
+
+.ds-logout-btn {
+    color: #6b6b7a;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    transition: color 0.2s;
+}
+
+.ds-user:hover .ds-logout-btn {
+    color: #f87171;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Mobile overlay
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-mobile-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 99;
+    backdrop-filter: blur(4px);
+    animation: overlayIn 0.2s ease;
+}
+
+@keyframes overlayIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Responsive
+───────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .ds-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        animation: none;
+    }
+
+    .ds-sidebar.open {
+        transform: translateX(0);
+        box-shadow: 4px 0 40px rgba(0, 0, 0, 0.6);
+    }
+}

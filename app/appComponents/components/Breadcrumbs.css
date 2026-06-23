@@ -1,0 +1,83 @@
+/* FILE: components/Breadcrumbs/Breadcrumbs.css */
+
+.pui-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    list-style: none;
+    font-family: var(--font-body);
+}
+
+/* ── Crumb item ─────────────────────────────────────────────── */
+.pui-crumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Separator between crumbs */
+.pui-crumb__sep {
+    color: var(--text-disabled);
+    font-size: 14px;
+    user-select: none;
+    margin: 0 6px;
+    flex-shrink: 0;
+    font-weight: 500;
+}
+
+/* Crumb label / link */
+.pui-crumb__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: var(--r-sm);
+    transition:
+        color var(--motion-fast) var(--motion-fast),
+        background var(--motion-fast) var(--motion-fast);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+/* Link crumbs are hoverable */
+a.pui-crumb__label:hover {
+    color: var(--gold-light);
+    background: var(--gold-glow);
+}
+
+a.pui-crumb__label:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* Icon within a crumb */
+.pui-crumb__icon {
+    color: var(--gold);
+    flex-shrink: 0;
+    display: flex;
+    width: 16px;
+    height: 16px;
+}
+
+/* ── Current / active crumb ─────────────────────────────────── */
+.pui-crumb--active .pui-crumb__label {
+    color: var(--text-primary);
+    font-weight: 700;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* ── Size variants ──────────────────────────────────────────── */
+.pui-breadcrumbs--sm .pui-crumb__label {
+    font-size: 12px;
+    padding: 2px 6px;
+}
+
+.pui-breadcrumbs--lg .pui-crumb__label {
+    font-size: 15px;
+    padding: 6px 10px;
+}

@@ -1,0 +1,1066 @@
+// ─────────────────────────────────────────────────────────────
+// Prisma Schema — Personal Portfolio
+// Stack : React Router v7 + Prisma + MySQL
+// ─────────────────────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// ══════════════════════════════════════════════════════════════
+// ADMIN
+// ══════════════════════════════════════════════════════════════
+
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String // bcrypt hash
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("admins")
+}
+
+// ══════════════════════════════════════════════════════════════
+// SITE SETTINGS
+// ══════════════════════════════════════════════════════════════
+
+// Key-value store for all site-wide settings.
+// group: "general" | "seo" | "theme" | "social" | "header" | "footer"
+model SiteSettings {
+  id        String   @id @default(cuid())
+  key       String   @unique // e.g. "site_title", "theme_accent_color"
+  value     String   @db.Text
+  group     String   @default("general")
+  label     String? // Human-readable label for dashboard
+  type      String   @default("text") // "text" | "color" | "toggle" | "select" | "json"
+  updatedAt DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+// ══════════════════════════════════════════════════════════════
+// PROFILE
+// ══════════════════════════════════════════════════════════════
+
+// Your personal/professional information (single row, always id="main")
+model Profile {
+  id               String  @id @default(cuid())
+  name             String
+  tagline          String  @db.Text
+  bio              String  @db.LongText
+  avatarUrl        String?
+  resumeUrl        String?
+  location         String?
+  email            String?
+  phone            String?
+  availableForWork Boolean @default(true)
+  // JSON: { github, linkedin, twitter, website, upwork, fiverr }
+  socialLinks      Json    @default("{}")
+  // JSON: [{ label: "Years", value: "3+" }, ...]
+  heroStats        Json    @default("[]")
+
+  // NEW ──────────────────────────────────────
+  bannerUrl         String? // Cover / banner image for about page
+  ogImageUrl        String? // Default Open Graph image
+  yearsOfExperience Int? // e.g. 3
+  projectsCompleted Int? // e.g. 50
+  clientsServed     Int? // e.g. 30
+  openToRemote      Boolean @default(true)
+  preferredContact  String? // "email" | "whatsapp" | "linkedin"
+  calendarUrl       String? // Calendly / Cal.com booking link
+  timezone          String? // e.g. "Asia/Dhaka"
+
+  updatedAt DateTime @updatedAt
+
+  @@map("profile")
+}
+
+// ══════════════════════════════════════════════════════════════
+// SKILLS
+// ══════════════════════════════════════════════════════════════
+
+// category: "frontend" | "backend" | "shopify" | "tools" | "other"
+model Skill {
+  id          String  @id @default(cuid())
+  name        String
+  category    String  @default("other")
+  proficiency Int     @default(80) // 0–100
+  iconName    String? // Tabler icon name, e.g. "brand-react"
+  description String? @db.Text
+  sortOrder   Int     @default(0)
+  isVisible   Boolean @default(true)
+
+  // NEW ──────────────────────────────────────
+  yearsOfExperience Float? // e.g. 2.5
+  isHighlighted     Boolean @default(false) // Featured on hero / about
+  officialUrl       String? // Link to official docs / website
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("skills")
+}
+
+// ══════════════════════════════════════════════════════════════
+// EXPERIENCE
+// ══════════════════════════════════════════════════════════════
+
+model Experience {
+  id          String  @id @default(cuid())
+  company     String
+  role        String
+  location    String?
+  startDate   String // "2022-01" — store as string for flexibility
+  endDate     String? // null = current
+  isCurrent   Boolean @default(false)
+  description String  @db.Text
+  tags        Json    @default("[]") // ["Shopify", "React", ...]
+  iconName    String?
+  companyUrl  String?
+  sortOrder   Int     @default(0)
+  isVisible   Boolean @default(true)
+
+  // NEW ──────────────────────────────────────
+  employmentType String? // "full-time" | "part-time" | "freelance" | "internship" | "contract"
+  achievements   Json    @default("[]") // ["Increased revenue by 30%", ...]
+  companyLogoUrl String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("experiences")
+}
+
+// ══════════════════════════════════════════════════════════════
+// EDUCATION
+// ══════════════════════════════════════════════════════════════
+
+model Education {
+  id          String  @id @default(cuid())
+  institution String
+  degree      String
+  field       String
+  startYear   String
+  endYear     String?
+  grade       String?
+  description String? @db.Text
+  logoUrl     String?
+  sortOrder   Int     @default(0)
+  isVisible   Boolean @default(true)
+
+  // NEW ──────────────────────────────────────
+  institutionUrl String?
+  activities     Json    @default("[]") // Clubs, societies, extra-curricular
+  achievements   Json    @default("[]") // Awards, honors
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("educations")
+}
+
+// ══════════════════════════════════════════════════════════════
+// PROJECTS
+// ══════════════════════════════════════════════════════════════
+
+model Project {
+  id    String @id @default(cuid())
+  title String
+  slug  String @unique
+
+  category  String @default("other") // react, shopify, fullstack, ui-ux, branding etc.
+  shortDesc String @db.Text // 1-2 line hook
+  content   String @db.LongText // Full case study (Rich Text)
+
+  // Media
+  thumbnailUrl String?
+  images       Json    @default("[]") // Multiple project screenshots / gallery
+  extraFileUrl String? // PDF, Case Study PDF, ZIP etc.
+
+  // Links
+  liveUrl      String?
+  repoUrl      String?
+  caseStudyUrl String?
+
+  // Meta & SEO
+  tags      Json @default("[]")
+  techStack Json @default("[]")
+  toolsUsed Json @default("[]") // Figma, Webflow, Framer, After Effects etc.
+
+  // Client-Focused Fields
+  clientName     String?
+  projectType    String? // Freelance, Personal, Agency, Internship
+  completionDate DateTime?
+  duration       String? // "3 weeks", "2 months" etc.
+
+  // Impact & Results
+  challenge String? @db.Text
+  solution  String? @db.Text
+  results   Json? // ["+150% conversion", "50k monthly users"]
+  metrics   Json? // { "conversion": "45%", "users": "23000" }
+
+  // Design & UX
+  role             String?
+  responsibilities Json?   @default("[]")
+  colorPalette     Json?   @default("[]") // ["#FF5500", "#111111"]
+  typography       Json? // Font families used
+
+  // Status
+  featured  Boolean @default(false)
+  isVisible Boolean @default(true)
+  sortOrder Int     @default(0)
+  viewCount Int     @default(0)
+
+  // NEW ──────────────────────────────────────
+  isProtected Boolean @default(false) // Password-protected case study
+  password    String? // Hashed password for protected projects
+  videoUrl    String? // Demo video (YouTube / Vimeo embed URL)
+  figmaUrl    String? // Figma prototype link
+  behanceUrl  String? // Behance project link
+  dribbbleUrl String? // Dribbble shot link
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  testimonials Testimonial[]
+  views        ProjectView[]
+
+  @@map("projects")
+}
+
+// ══════════════════════════════════════════════════════════════
+// SERVICES
+// ══════════════════════════════════════════════════════════════
+
+// "What I offer" section
+model Service {
+  id            String  @id @default(cuid())
+  title         String // e.g. "Shopify Development"
+  slug          String  @unique
+  iconName      String?
+  shortDesc     String  @db.Text
+  description   String? @db.LongText
+  features      Json    @default("[]") // List of what's included
+  startingPrice Float? // Optional "Starting from $X"
+  currency      String  @default("USD")
+  ctaLabel      String  @default("Get a Quote")
+  ctaLink       String?
+  isVisible     Boolean @default(true)
+  isFeatured    Boolean @default(false)
+  sortOrder     Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("services")
+}
+
+// ══════════════════════════════════════════════════════════════
+// PRICING PLANS
+// ══════════════════════════════════════════════════════════════
+
+model PricingPlan {
+  id           String  @id @default(cuid())
+  name         String
+  tagline      String?
+  description  String  @db.Text
+  price        Float
+  currency     String  @default("USD")
+  billingCycle String  @default("project") // "hourly" | "project" | "monthly"
+  // JSON: [{ text: "Feature name", included: true }]
+  features     Json    @default("[]")
+  isPopular    Boolean @default(false)
+  isVisible    Boolean @default(true)
+  ctaLabel     String  @default("Get Started")
+  ctaLink      String?
+  sortOrder    Int     @default(0)
+
+  // NEW ──────────────────────────────────────
+  serviceId    String? // Optional link to a Service
+  deliveryTime String? // e.g. "3-5 business days"
+  revisions    Int? // Number of revisions included
+  badge        String? // e.g. "Best Value", "Limited Offer"
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("pricing_plans")
+}
+
+// ══════════════════════════════════════════════════════════════
+// FAQ
+// ══════════════════════════════════════════════════════════════
+
+model FaqItem {
+  id        String  @id @default(cuid())
+  question  String  @db.Text
+  answer    String  @db.LongText
+  category  String  @default("general") // "general" | "services" | "pricing" | "technical"
+  sortOrder Int     @default(0)
+  isVisible Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("faq_items")
+}
+
+// ══════════════════════════════════════════════════════════════
+// BLOG
+// ══════════════════════════════════════════════════════════════
+
+model BlogPost {
+  id    String @id @default(cuid())
+  title String
+  slug  String @unique
+
+  excerpt String @db.Text
+  content String @db.LongText
+
+  coverImageUrl String?
+  coverImageAlt String?
+
+  // SEO
+  metaTitle       String?
+  metaDescription String? @db.Text
+
+  // Publishing
+  status      String    @default("draft") // "draft" | "published" | "archived"
+  publishedAt DateTime?
+
+  isFeatured Boolean @default(false)
+  isPinned   Boolean @default(false)
+
+  // Stats
+  readTime  Int @default(0)
+  viewCount Int @default(0)
+  likes     Int @default(0)
+
+  // Categorization
+  categoryId String?
+  category   BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  tags       BlogPostTag[]
+
+  // Series
+  seriesId   String?
+  series     BlogSeries? @relation(fields: [seriesId], references: [id], onDelete: SetNull)
+  seriesPart Int? // Part number within the series
+
+  // Comments
+  allowComments Boolean   @default(true)
+  comments      Comment[]
+
+  // Author
+  authorName String? @default("Your Name")
+
+  // NEW ──────────────────────────────────────
+  canonicalUrl String? // For cross-posted content
+  ogImageUrl   String? // Custom OG image per post
+  schemaType   String? // "Article" | "HowTo" | "FAQ"
+  difficulty   String? // "beginner" | "intermediate" | "advanced"
+  isSponsored  Boolean @default(false)
+  sponsorName  String?
+  sponsorUrl   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("blog_posts")
+}
+
+// Multi-part blog series
+model BlogSeries {
+  id            String  @id @default(cuid())
+  title         String
+  slug          String  @unique
+  description   String? @db.Text
+  coverImageUrl String?
+  isComplete    Boolean @default(false)
+  isVisible     Boolean @default(true)
+  sortOrder     Int     @default(0)
+
+  posts BlogPost[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("blog_series")
+}
+
+model BlogCategory {
+  id          String  @id @default(cuid())
+  name        String
+  slug        String  @unique
+  description String?
+  color       String?
+  iconName    String?
+  sortOrder   Int     @default(0)
+  isVisible   Boolean @default(true)
+
+  posts BlogPost[]
+
+  @@map("blog_categories")
+}
+
+model BlogTag {
+  id   String @id @default(cuid())
+  name String
+  slug String @unique
+
+  posts BlogPostTag[]
+
+  @@map("blog_tags")
+}
+
+model BlogPostTag {
+  postId String
+  tagId  String
+
+  post BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag  BlogTag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+  @@map("blog_post_tags")
+}
+
+model Comment {
+  id String @id @default(cuid())
+
+  postId String
+  post   BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  // Nested replies
+  parentId String?
+  parent   Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies  Comment[] @relation("CommentReplies")
+
+  authorName      String
+  authorEmail     String?
+  authorAvatarUrl String?
+  content         String  @db.Text
+
+  // Moderation
+  isApproved Boolean @default(false)
+  isSpam     Boolean @default(false)
+
+  // NEW ──────────────────────────────────────
+  likes  Int     @default(0)
+  ipHash String? // For spam detection
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("comments")
+}
+
+// ══════════════════════════════════════════════════════════════
+// TESTIMONIALS
+// ══════════════════════════════════════════════════════════════
+
+model Testimonial {
+  id            String  @id @default(cuid())
+  authorName    String
+  authorTitle   String?
+  authorCompany String?
+  avatarUrl     String?
+  content       String  @db.Text
+  rating        Int     @default(5)
+  isVisible     Boolean @default(true)
+  isFeatured    Boolean @default(false)
+  sortOrder     Int     @default(0)
+
+  // NEW ──────────────────────────────────────
+  projectId String?
+  project   Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  authorUrl String? // LinkedIn or company URL
+  videoUrl  String? // Video testimonial
+  platform  String? // "upwork" | "fiverr" | "linkedin" | "direct"
+  source    String? // Where this testimonial came from
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("testimonials")
+}
+
+// ══════════════════════════════════════════════════════════════
+// FEEDBACK
+// ══════════════════════════════════════════════════════════════
+
+// Universal feedback model — site, project, blog post, design
+// যেকোনো entity-র সাথে link করা যাবে entityType + entityId দিয়ে
+model Feedback {
+  id String @id @default(cuid())
+
+  // কোন entity-র feedback?
+  // "site"    → পুরো site-এর general feedback
+  // "project" → specific project (entityId = Project.id)
+  // "blog"    → specific blog post (entityId = BlogPost.id)
+  // "design"  → UI/UX/design feedback
+  // "service" → specific service (entityId = Service.id)
+  // "pricing" → pricing page feedback
+  // "other"   → যেকোনো কিছু
+  entityType String  @default("site")
+  entityId   String? // nullable — "site", "design", "pricing" এর জন্য দরকার নেই
+
+  // Visitor info
+  visitorName  String?
+  visitorEmail String?
+
+  // Rating — flexible, যেকোনো scale use করা যাবে
+  rating     Int? // 1–5 star, অথবা 1–10 NPS score
+  ratingType String? // "star" | "nps" | "thumbs" | "emoji"
+
+  // Emoji reaction — blog / project এর জন্য
+  // "love" | "fire" | "thinking" | "clap" | "sad"
+  reaction String?
+
+  // Written feedback
+  comment String? @db.Text
+
+  // Specific aspect — কোন বিষয়ে feedback?
+  // "design" | "performance" | "content" | "ux" | "overall"
+  aspect String?
+
+  // Moderation
+  isVisible  Boolean @default(true)
+  isSpam     Boolean @default(false)
+  isReviewed Boolean @default(false)
+
+  // Privacy-safe visitor tracking
+  ipHash     String?
+  deviceType String?
+  country    String?
+
+  createdAt DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("feedbacks")
+}
+
+// ══════════════════════════════════════════════════════════════
+// SOCIAL PROOF
+// ══════════════════════════════════════════════════════════════
+
+// "Trusted by" / "As seen in" / Client logos section
+model SocialProof {
+  id        String  @id @default(cuid())
+  name      String // Company / Publication name
+  logoUrl   String
+  siteUrl   String?
+  type      String  @default("client") // "client" | "press" | "partner" | "award"
+  isVisible Boolean @default(true)
+  sortOrder Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("social_proofs")
+}
+
+// ══════════════════════════════════════════════════════════════
+// NEWSLETTER SUBSCRIBERS
+// ══════════════════════════════════════════════════════════════
+
+model Subscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  name           String?
+  isConfirmed    Boolean   @default(false)
+  confirmToken   String?   @unique
+  source         String? // "blog" | "footer" | "popup"
+  confirmedAt    DateTime?
+  unsubscribedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@map("subscribers")
+}
+
+// ══════════════════════════════════════════════════════════════
+// WORK INQUIRIES
+// ══════════════════════════════════════════════════════════════
+
+// Structured project request — separate from general contact
+model WorkInquiry {
+  id            String    @id @default(cuid())
+  name          String
+  email         String
+  company       String?
+  projectType   String? // "website" | "shopify" | "branding" | "fullstack"
+  budget        String? // "$500-$1000", "$1000-$3000" etc.
+  timeline      String? // "ASAP" | "1 month" | "flexible"
+  description   String    @db.LongText
+  attachmentUrl String?
+  // "new" | "read" | "replied" | "converted" | "archived"
+  status        String    @default("new")
+  isRead        Boolean   @default(false)
+  repliedAt     DateTime?
+  notes         String?   @db.Text // Admin private notes
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("work_inquiries")
+}
+
+// ══════════════════════════════════════════════════════════════
+// CONTACT MESSAGES (legacy — general contact form)
+// ══════════════════════════════════════════════════════════════
+
+model ContactMessage {
+  id        String    @id @default(cuid())
+  name      String
+  email     String
+  subject   String?
+  message   String    @db.LongText
+  isRead    Boolean   @default(false)
+  repliedAt DateTime?
+
+  // NEW ──────────────────────────────────────
+  ipHash String?
+  status String  @default("new") // "new" | "read" | "replied" | "archived"
+
+  createdAt DateTime @default(now())
+
+  @@map("contact_messages")
+}
+
+// ══════════════════════════════════════════════════════════════
+// PAGE SECTIONS CONFIG
+// ══════════════════════════════════════════════════════════════
+
+// Controls per-section animation type, cursor style, visibility, order
+// page        : "home" | "projects" | "about" | "education" | "pricing" | "faq" | "contact" | "blog"
+// animationType: "fadeUp" | "fadeIn" | "slideLeft" | "slideRight" | "scaleIn" | "stagger" | "none"
+// cursorType  : "default" | "glow" | "crosshair" | "spotlight" | "magnetic" | "trail"
+model PageSection {
+  id            String  @id @default(cuid())
+  page          String
+  sectionKey    String  @unique
+  label         String // Human-readable, e.g. "Hero Section"
+  animationType String  @default("fadeUp")
+  cursorType    String  @default("default")
+  isVisible     Boolean @default(true)
+  sortOrder     Int     @default(0)
+  // JSON: any extra per-section config (colors, speed, etc.)
+  customConfig  Json    @default("{}")
+
+  updatedAt DateTime @updatedAt
+
+  @@map("page_sections")
+}
+
+// ══════════════════════════════════════════════════════════════
+// AUDIT LOG
+// ══════════════════════════════════════════════════════════════
+
+model AuditLog {
+  id        String  @id @default(cuid())
+  event     String
+  adminId   String?
+  ip        String
+  userAgent String?
+
+  createdAt DateTime @default(now())
+
+  @@map("audit_logs")
+}
+
+// ══════════════════════════════════════════════════════════════
+// VISITOR ANALYTICS
+// ══════════════════════════════════════════════════════════════
+
+// One browser visit = one VisitorSession
+// All PageViews link back to this session
+model VisitorSession {
+  id String @id @default(cuid())
+
+  // Identity — privacy-safe (never store raw IP)
+  ipHash      String // SHA-256 hashed IP
+  fingerprint String? // Browser fingerprint hash (optional)
+
+  // Geo (from IP geolocation API)
+  country     String? // "BD" | "US"
+  countryName String? // "Bangladesh"
+  city        String?
+  region      String?
+  timezone    String? // "Asia/Dhaka"
+  latitude    Float?
+  longitude   Float?
+
+  // Device
+  deviceType     String? // "mobile" | "desktop" | "tablet"
+  os             String? // "Android" | "Windows" | "macOS" | "iOS"
+  osVersion      String?
+  browser        String? // "Chrome" | "Firefox" | "Safari"
+  browserVersion String?
+  userAgent      String? @db.Text
+
+  // Traffic source
+  referrer    String? @db.Text
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  utmContent  String?
+  entryPath   String? // First page visited in this session
+
+  // Session stats
+  pageViewCount Int     @default(0)
+  duration      Int? // Total session time in seconds
+  isBot         Boolean @default(false)
+  isBounce      Boolean @default(false) // Only visited 1 page
+
+  firstSeenAt DateTime @default(now())
+  lastSeenAt  DateTime @default(now())
+
+  pageViews    PageView[]
+  projectViews ProjectView[]
+
+  @@index([ipHash])
+  @@index([country])
+  @@index([firstSeenAt])
+  @@map("visitor_sessions")
+}
+
+// Every individual page visit
+model PageView {
+  id String @id @default(cuid())
+
+  sessionId String
+  session   VisitorSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  path     String // "/projects/my-app"
+  title    String? // Page <title>
+  referrer String? @db.Text
+
+  // Engagement
+  timeOnPage  Int? // seconds spent on this page
+  scrollDepth Int? // 0–100 percent
+  isExit      Boolean @default(false) // Was this the last page of session?
+
+  viewedAt DateTime @default(now())
+
+  @@index([path])
+  @@index([sessionId])
+  @@index([viewedAt])
+  @@map("page_views")
+}
+
+// Project-specific view tracking
+// Inserted alongside PageView when a project page is visited
+model ProjectView {
+  id String @id @default(cuid())
+
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  sessionId String?
+  session   VisitorSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+  timeOnPage  Int?
+  scrollDepth Int?
+
+  viewedAt DateTime @default(now())
+
+  @@index([projectId])
+  @@index([viewedAt])
+  @@map("project_views")
+}
+
+// ══════════════════════════════════════════════════════════════
+// MESSAGING SYSTEM
+// ══════════════════════════════════════════════════════════════
+
+// One conversation thread per visitor
+model Conversation {
+  id String @id @default(cuid())
+
+  // Visitor identity
+  visitorName  String
+  visitorEmail String
+  visitorPhone String?
+  subject      String?
+
+  // Status
+  // "open" | "in_progress" | "resolved" | "archived" | "spam"
+  status    String  @default("open")
+  isRead    Boolean @default(false)
+  isStarred Boolean @default(false)
+  // "low" | "normal" | "high" | "urgent"
+  priority  String  @default("normal")
+
+  tags      Json    @default("[]") // ["client", "inquiry", "bug"]
+  adminNote String? @db.Text // Private internal note
+
+  lastMessageAt DateTime  @default(now())
+  resolvedAt    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  messages  Message[]
+  emailLogs EmailLog[]
+
+  @@index([visitorEmail])
+  @@index([status])
+  @@index([lastMessageAt])
+  @@map("conversations")
+}
+
+// Each individual message in a conversation
+model Message {
+  id String @id @default(cuid())
+
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  // Reply thread — parentId set if this is a reply
+  parentId String?
+  parent   Message?  @relation("MessageReplies", fields: [parentId], references: [id], onDelete: SetNull)
+  replies  Message[] @relation("MessageReplies")
+
+  // Who sent it?
+  // "visitor" = from contact form
+  // "admin"   = sent by you from dashboard
+  // "system"  = auto-reply / system generated
+  senderType  String // "visitor" | "admin" | "system"
+  senderName  String?
+  senderEmail String?
+
+  // Content
+  body     String  @db.LongText
+  bodyHtml String? @db.LongText // Rich text / HTML version
+  isHtml   Boolean @default(false)
+
+  // Email delivery tracking
+  isEmailSent    Boolean   @default(false)
+  emailSentAt    DateTime?
+  emailMessageId String? // SMTP Message-ID header (for threading in email clients)
+  // "sent" | "delivered" | "bounced" | "failed"
+  emailStatus    String?
+
+  // Read state
+  isReadByAdmin Boolean   @default(false)
+  readAt        DateTime?
+
+  // Soft delete
+  isDeleted Boolean   @default(false)
+  deletedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  attachments MessageAttachment[]
+
+  @@index([conversationId])
+  @@index([parentId])
+  @@index([createdAt])
+  @@map("messages")
+}
+
+// Files / images attached to a message
+model MessageAttachment {
+  id String @id @default(cuid())
+
+  messageId String
+  message   Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  fileName     String // Original filename shown to user
+  fileSize     Int // Size in bytes
+  mimeType     String // "image/jpeg" | "application/pdf" etc.
+  url          String // Public URL (S3, Cloudinary, etc.)
+  thumbnailUrl String? // Thumbnail URL for images only
+
+  // "image" | "document" | "pdf" | "video" | "other"
+  type String @default("other")
+
+  // Storage provider details
+  storageKey String? // S3 object key or Cloudinary public_id
+  provider   String? // "s3" | "cloudinary" | "local"
+
+  uploadedAt DateTime @default(now())
+
+  @@map("message_attachments")
+}
+
+// Full log of every outgoing email dispatched from the system
+model EmailLog {
+  id String @id @default(cuid())
+
+  conversationId String?
+  conversation   Conversation? @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+
+  // Email fields
+  to       String
+  toName   String?
+  from     String
+  fromName String?
+  replyTo  String?
+  subject  String
+  bodyText String  @db.LongText
+  bodyHtml String? @db.LongText
+
+  // Delivery tracking
+  // "queued" | "sending" | "sent" | "delivered" | "bounced" | "failed" | "spam"
+  status            String  @default("queued")
+  provider          String? // "resend" | "sendgrid" | "nodemailer" | "smtp"
+  providerMessageId String? // Provider's own message ID
+  errorMessage      String? @db.Text
+
+  // Timestamps
+  queuedAt    DateTime  @default(now())
+  sentAt      DateTime?
+  deliveredAt DateTime?
+  failedAt    DateTime?
+  openedAt    DateTime? // If open-tracking pixel is enabled
+
+  createdAt DateTime @default(now())
+
+  @@index([to])
+  @@index([status])
+  @@index([conversationId])
+  @@map("email_logs")
+}
+
+// ══════════════════════════════════════════════════════════════
+// NOTIFICATION SYSTEM
+// ══════════════════════════════════════════════════════════════
+
+// In-app admin notifications (dashboard bell icon)
+// Auto-created on: new message, new contact, new comment, milestone, etc.
+model Notification {
+  id String @id @default(cuid())
+
+  // Trigger type
+  // "new_message" | "new_contact" | "new_comment" | "new_subscriber"
+  // "new_inquiry" | "project_view_milestone" | "system"
+  type String
+
+  title     String
+  body      String  @db.Text
+  iconName  String? // Tabler icon name
+  actionUrl String? // Where to navigate on click
+
+  // Source entity
+  entityType String? // "conversation" | "comment" | "project" | "subscriber"
+  entityId   String?
+
+  isRead Boolean   @default(false)
+  readAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@index([isRead])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+// Web Push API subscription
+// Stored when a visitor subscribes via browser push prompt
+model PushSubscription {
+  id String @id @default(cuid())
+
+  // Required Web Push (VAPID) fields
+  endpoint  String    @unique
+  p256dh    String // Browser public key
+  auth      String // Auth secret
+  expiresAt DateTime?
+
+  // Device info
+  userAgent  String?
+  deviceType String? // "mobile" | "desktop"
+  browser    String?
+
+  // Where subscription was captured
+  source String @default("portfolio_visitor") // "portfolio_visitor" | "blog_reader"
+
+  isActive       Boolean   @default(true)
+  subscribedAt   DateTime  @default(now())
+  lastPushedAt   DateTime?
+  unsubscribedAt DateTime?
+
+  logs NotificationLog[]
+
+  @@map("push_subscriptions")
+}
+
+// Delivery log for every push notification sent
+model NotificationLog {
+  id String @id @default(cuid())
+
+  subscriptionId String
+  subscription   PushSubscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  title     String
+  body      String  @db.Text
+  actionUrl String?
+
+  // "sent" | "delivered" | "failed" | "expired"
+  status       String  @default("sent")
+  errorMessage String?
+
+  sentAt    DateTime  @default(now())
+  clickedAt DateTime? // If click tracking is supported by browser
+
+  @@index([subscriptionId])
+  @@index([sentAt])
+  @@map("notification_logs")
+}
+
+// Frontend popup / banner notifications
+// Created from admin dashboard — shown to visitors based on trigger rules
+model PopupNotification {
+  id String @id @default(cuid())
+
+  title    String
+  message  String  @db.Text
+  iconName String?
+
+  // CTA button (optional)
+  ctaLabel String?
+  ctaUrl   String?
+
+  // Visual style
+  // "info" | "success" | "warning" | "promo" | "announcement"
+  type String @default("info")
+
+  // Screen position
+  // "top-bar" | "bottom-bar" | "bottom-right" | "center-modal"
+  position String @default("bottom-right")
+
+  // When to show
+  // "on_load" | "on_exit_intent" | "after_scroll" | "after_delay" | "on_page"
+  trigger      String  @default("on_load")
+  triggerValue String? // "30" = 30s delay | "50" = 50% scroll | "/projects" = specific page
+
+  // Scheduling
+  startAt DateTime?
+  endAt   DateTime?
+
+  // Frequency control
+  showOnce  Boolean @default(true) // Frontend tracks via localStorage cookie
+  showDelay Int     @default(0) // Extra delay in seconds before showing
+
+  // Page targeting — empty array = show on all pages
+  targetPages Json @default("[]") // ["/", "/projects", "/blog"]
+
+  isActive  Boolean @default(true)
+  sortOrder Int     @default(0)
+
+  // Analytics counters
+  impressions Int @default(0) // Total times shown
+  clicks      Int @default(0) // Total CTA clicks
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("popup_notifications")
+}

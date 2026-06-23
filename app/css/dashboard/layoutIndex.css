@@ -1,0 +1,77 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   layout.css
+   Dashboard shell-only styles.
+   Import only in: app/layouts/dashboard/index.jsx
+
+   Sidebar  → app/css/dashboard/sidebar.css
+   Header   → app/css/dashboard/header.css
+   Footer   → app/css/dashboard/footer.css
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Design tokens
+───────────────────────────────────────────────────────────────────────────── */
+
+:root {
+    --ds-sidebar-w: 260px;
+    --ds-bg: #0c0c10;
+    --ds-bg-sidebar: #0f0f16;
+    --ds-border: rgba(255, 255, 255, 0.06);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Shell — outermost wrapper
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-shell {
+    display: flex;
+    min-height: 100vh;
+    background: var(--ds-bg);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: #e4e4e8;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Main area — sits to the right of the sidebar
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-main {
+    margin-left: var(--ds-sidebar-w);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-width: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Content area — fills the space between header and footer
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-content {
+    flex: 1;
+    overflow: auto;
+    animation: contentIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+@keyframes contentIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Responsive — collapse sidebar on mobile
+───────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .ds-main {
+        margin-left: 0;
+    }
+}

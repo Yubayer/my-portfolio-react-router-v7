@@ -1,0 +1,208 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   header.css
+   Dashboard header component styles.
+   Import only in: app/dashboardComponents/Header/index.jsx
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Header bar
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-header {
+    position: sticky;
+    top: 0;
+    height: 60px;
+    background: rgba(13, 13, 18, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1.75rem;
+    z-index: 50;
+    animation: headerIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+@keyframes headerIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Subtle gold underline */
+.ds-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 20%;
+    right: 20%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.3), transparent);
+    pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Mobile menu button
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-mobile-menu-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: #6b6b7a;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.ds-mobile-menu-btn:hover {
+    color: #e4e4e8;
+    border-color: rgba(201, 168, 76, 0.3);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Breadcrumb
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-header-breadcrumb {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    min-width: 0;
+}
+
+.ds-breadcrumb-home {
+    color: #6b6b7a;
+    text-decoration: none;
+    font-family: 'Oxanium', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+    white-space: nowrap;
+}
+
+.ds-breadcrumb-home:hover {
+    color: #d4a94f;
+}
+
+.ds-breadcrumb-sep {
+    color: #3a3a48;
+    font-size: 0.7rem;
+}
+
+.ds-breadcrumb-current {
+    color: #e4e4e8;
+    font-family: 'Oxanium', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Header action buttons
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.ds-header-time {
+    font-family: 'Oxanium', monospace;
+    font-size: 0.72rem;
+    color: #6b6b7a;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.ds-header-divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.06);
+    margin: 0 0.125rem;
+}
+
+.ds-header-btn {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b6b7a;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.ds-header-btn:hover {
+    color: #e4e4e8;
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(201, 168, 76, 0.3);
+}
+
+/* Notification dot */
+.ds-header-btn-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f87171;
+    box-shadow: 0 0 6px #f87171;
+    border: 1.5px solid #0d0d12;
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Responsive
+───────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .ds-mobile-menu-btn {
+        display: flex;
+    }
+
+    .ds-header {
+        padding: 0 1rem;
+    }
+
+    .ds-header-time {
+        display: none;
+    }
+}

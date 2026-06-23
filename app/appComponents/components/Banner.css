@@ -1,0 +1,104 @@
+/* FILE: components/Banner/Banner.css */
+
+.banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    border-bottom: 1px solid transparent;
+    font-size: 13px;
+}
+
+/* Variants */
+.banner--success {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+}
+
+.banner--danger {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+}
+
+.banner--warning {
+    background: var(--warning-bg);
+    border-color: var(--warning-border);
+}
+
+.banner--info {
+    background: var(--info-bg);
+    border-color: var(--info-border);
+}
+
+.banner--accent {
+    background: var(--accent-muted);
+    border-color: rgba(232, 160, 32, .22);
+}
+
+.banner--neutral {
+    background: var(--bg-elevated);
+    border-color: var(--border-default);
+}
+
+/* Icon */
+.banner__icon {
+    flex-shrink: 0;
+    display: flex;
+}
+
+.banner--success .banner__icon {
+    color: var(--success);
+}
+
+.banner--danger .banner__icon {
+    color: var(--danger);
+}
+
+.banner--warning .banner__icon {
+    color: var(--warning);
+}
+
+.banner--info .banner__icon {
+    color: var(--info);
+}
+
+.banner--accent .banner__icon {
+    color: var(--accent);
+}
+
+/* Text */
+.banner__text {
+    flex: 1;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.banner__text strong {
+    font-weight: 600;
+}
+
+/* Actions */
+.banner__actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Close */
+.banner__close {
+    flex-shrink: 0;
+    display: flex;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 3px;
+    border-radius: var(--r-sm);
+    transition: all var(--t-fast);
+    line-height: 1;
+}
+
+.banner__close:hover {
+    opacity: 1;
+    color: var(--text-primary);
+}

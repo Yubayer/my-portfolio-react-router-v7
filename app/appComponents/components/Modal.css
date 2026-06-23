@@ -1,0 +1,523 @@
+/* FILE: components/Modal/Modal.css */
+/*
+ * Token.css design system — premium aggressive dark-gold glassmorphism.
+ *
+ * Design decisions documented inline throughout.
+ */
+
+/* ═══════════════════════════════════════════════════════════════
+   OVERLAY
+═══════════════════════════════════════════════════════════════ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    /* Slightly heavier scrim than before — panel needs to "pop" harder */
+    background: rgb(4 4 6 / 0%);
+    backdrop-filter: blur(2px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    animation: modal-overlay-in var(--dur-fast) var(--ease-out) both;
+}
+
+.modal-overlay--top {
+    align-items: flex-start;
+    padding-top: 60px;
+}
+
+.modal-overlay--bottom {
+    align-items: flex-end;
+    padding-bottom: 60px;
+}
+
+@keyframes modal-overlay-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-overlay--closing {
+    animation: modal-overlay-out var(--dur-normal) var(--ease-in) both !important;
+}
+
+@keyframes modal-overlay-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PANEL
+   Background: #16161c — darker than bg-elevated, gives strong contrast
+   against the lighter header/footer zones.
+   Border: two-layer — outer rgba white for shape definition,
+   inner inset gold hint for the "lit from above" premium feel.
+═══════════════════════════════════════════════════════════════ */
+
+.modal {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #16161c;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 22px;
+    box-shadow:
+        /* inner top-edge gold highlight */
+        0 1px 0 0 rgba(212, 168, 67, 0.08) inset,
+        /* inner shape definition */
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+        /* close ambient shadow */
+        0 4px 16px rgba(0, 0, 0, 0.50),
+        /* mid-range elevation */
+        0 16px 48px rgba(0, 0, 0, 0.60),
+        /* far depth + subtle gold bleed at the base */
+        0 40px 100px rgba(0, 0, 0, 0.72),
+        0 40px 80px rgba(212, 168, 67, 0.03);
+    width: 100%;
+    /*
+     * Height system (see also JS inline style applied via heightStyle helper):
+     * - Default max-height: 96vh (hard cap, never exceeded)
+     * - maxHeight prop overrides but is still capped to 96vh via min()
+     * - height / minHeight props are applied as inline styles on the panel
+     * - The panel itself is flex-col so header/footer are always visible
+     *   and only the body scrolls.
+     */
+    max-height: min(var(--modal-max-height, 96vh), 96vh);
+    overflow: hidden;
+    animation: modal-panel-in var(--dur-slow) var(--ease-spring) both;
+}
+
+.modal-overlay--top .modal {
+    animation-name: modal-panel-in-top;
+}
+
+.modal-overlay--bottom .modal {
+    animation-name: modal-panel-in-bottom;
+}
+
+@keyframes modal-panel-in {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes modal-panel-in-top {
+    from {
+        opacity: 0;
+        transform: translateY(-18px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes modal-panel-in-bottom {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal--closing {
+    animation: modal-panel-out var(--dur-normal) var(--ease-in) both !important;
+}
+
+@keyframes modal-panel-out {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.94) translateY(8px);
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ACCENT BAR
+   A thin gradient strip at the very top of the panel.
+   Sits inside overflow:hidden so it clips to the panel's border-radius.
+
+   Implementation:
+     • .modal::before  — the bar element (position:absolute, top:0)
+     • --accent-bar-bg — CSS custom property injected via inline style
+       from the JSX accentBar prop (preset name or raw gradient string)
+     • .modal--accent-animate — adds the shimmer sweep animation
+
+   Prop values → CSS gradient presets (resolved in JS, see buildAccentBar):
+     true / 'gold'    → gold radial (default, matches screenshot)
+     'aurora'         → gold-to-purple sweep
+     'danger'         → red-centered radial
+     'info'           → blue-centered radial
+     'success'        → green-centered radial
+     'purple'         → purple-centered radial
+     any other string → treated as a raw CSS gradient / color value
+
+   Animation (.modal--accent-animate):
+     The bar's background-position is shifted so the bright center
+     travels left-to-right continuously — subtle, not distracting.
+     accentBarAnimate={false} omits the class and keeps the bar static.
+═══════════════════════════════════════════════════════════════ */
+
+.modal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 1;
+    /* Hidden by default — only shown when .modal--accent class is present */
+    display: none;
+    background: var(--accent-bar-bg);
+    background-size: 200% 100%;
+    /* Fade the very edges into the panel border-radius */
+    -webkit-mask-image: linear-gradient(to right,
+            transparent 0%,
+            black 8%,
+            black 92%,
+            transparent 100%);
+    mask-image: linear-gradient(to right,
+            transparent 0%,
+            black 8%,
+            black 92%,
+            transparent 100%);
+    border-radius: 22px 22px 0 0;
+    pointer-events: none;
+}
+
+/* Activate the bar */
+.modal--accent::before {
+    display: block;
+}
+
+/* Animated shimmer sweep */
+.modal--accent-animate::before {
+    animation: accent-bar-sweep 3.2s ease-in-out infinite;
+}
+
+@keyframes accent-bar-sweep {
+    0% {
+        background-position: 100% 0;
+    }
+
+    50% {
+        background-position: 0% 0;
+    }
+
+    100% {
+        background-position: 100% 0;
+    }
+}
+
+/* ── SIZE VARIANTS ────────────────────────────────────────────── */
+
+.modal--sm {
+    max-width: 400px;
+}
+
+.modal--md {
+    max-width: 520px;
+}
+
+.modal--lg {
+    max-width: 720px;
+}
+
+.modal--xl {
+    max-width: 960px;
+}
+
+.modal--full {
+    max-width: calc(100vw - 40px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HEADER
+   Single flex row: [icon?] [title+subtitle] [headerActions?] [close?]
+   align-items:center — icon, text, badge, close share the same midline.
+   Border-bottom separates header from body (matches screenshot).
+   Background is slightly lighter than the panel body — gives the
+   header a "raised platform" feel that makes the title area pop.
+═══════════════════════════════════════════════════════════════ */
+
+.modal__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px 16px;
+    flex-shrink: 0;
+    /* Matches the screenshot: visible separator between header and body */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    /* Slightly elevated surface — just barely lighter than the panel */
+    background: rgba(255, 255, 255, 0.025);
+}
+
+/* ── Title icon box ───────────────────────────────────────────── */
+/*
+ * Rounded-square, gold-amber tinted.
+ * Matches the amber icon box in the screenshot.
+ */
+.modal__head-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: rgba(180, 130, 40, 0.20);
+    border: 1px solid rgba(212, 168, 67, 0.40);
+    /* Top-edge highlight — premium lit effect */
+    box-shadow: 0 1px 0 rgba(212, 168, 67, 0.15) inset;
+    color: var(--gold-light);
+    flex-shrink: 0;
+}
+
+.modal__head-icon svg,
+.modal__head-icon img {
+    width: 20px;
+    height: 20px;
+}
+
+/* ── Title + subtitle ─────────────────────────────────────────── */
+
+.modal__head-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.modal__title {
+    font-family: var(--font-display);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.modal__subtitle {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    line-height: 1.4;
+}
+
+.modal__subtitle-icon {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: var(--text-muted);
+}
+
+.modal__subtitle-icon svg,
+.modal__subtitle-icon img {
+    width: 12px;
+    height: 12px;
+}
+
+/* ── Header actions slot ──────────────────────────────────────── */
+/*
+ * Slot between the title text and the close button.
+ * Example: the green "Draft" badge in the screenshot.
+ */
+.modal__head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* ── Close button ─────────────────────────────────────────────── */
+/*
+ * showClose controls visibility.
+ * dismissable controls whether clicking it actually closes the modal.
+ * These two are independent — you can show a non-functional close button
+ * (e.g. while a request is in-flight) by setting dismissable=false.
+ *
+ * Shape: rounded-square with a visible border + subtle dark bg,
+ * matching the "boxed ×" style in the design reference screenshot.
+ */
+.modal__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: var(--r-sm);
+    color: var(--text-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+        background var(--dur-fast) var(--ease-in-out),
+        border-color var(--dur-fast) var(--ease-in-out),
+        color var(--dur-fast) var(--ease-in-out),
+        transform 120ms var(--ease-spring);
+}
+
+.modal__close:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: var(--text-primary);
+}
+
+.modal__close:active {
+    transform: scale(0.84);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* Dimmed when dismissable is off — still visible, looks disabled */
+.modal__close--locked {
+    opacity: 0.30;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.modal__close svg {
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+}
+
+/* ── Custom header wrapper ────────────────────────────────────── */
+/*
+ * When the consumer passes the `header` prop (fully custom header),
+ * the component wraps it in .modal__head so it still gets the correct
+ * background, border-bottom, and padding.
+ * If you need zero padding, add bodyPadding="flush" to your header content,
+ * or pass headerFlush={true} (see JSX prop).
+ */
+.modal__head--custom {
+    padding: 0;
+    background: transparent;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BODY
+═══════════════════════════════════════════════════════════════ */
+
+.modal__body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px 20px 22px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(180, 130, 40, 0.5) transparent;
+    overscroll-behavior: contain;
+}
+
+.modal__body::-webkit-scrollbar {
+    width: 4px;
+}
+
+.modal__body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.modal__body::-webkit-scrollbar-thumb {
+    background: rgba(180, 130, 40, 0.45);
+    border-radius: 999px;
+}
+
+.modal__body--flush {
+    padding: 0;
+}
+
+.modal__body--compact {
+    padding: 6px 16px 16px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FOOTER
+   Background: slightly darker overlay — creates a recessed "tray"
+   effect at the bottom. Matches the screenshot.
+   Border-top: same weight and opacity as header border-bottom
+   for visual symmetry.
+
+   When the consumer passes the `footer` prop (fully custom footer),
+   the component wraps it in .modal__foot so it still gets the correct
+   background, border-top, and padding.
+   Pass footerFlush={true} to remove padding from the wrapper.
+═══════════════════════════════════════════════════════════════ */
+
+.modal__foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.28);
+    flex-shrink: 0;
+}
+
+/* Left slot — secondary / cancel actions */
+.modal__foot-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Right slot — primary / confirm actions, pushed to the far right */
+.modal__foot-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+/* When there are no left actions, right slot stays flush right */
+.modal__foot--end {
+    justify-content: flex-end;
+}
+
+/* Flush wrapper — removes padding when footer prop is used and
+   footerFlush=true is passed */
+.modal__foot--flush {
+    padding: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ACCESSIBILITY — focus trap anchor (visually hidden)
+═══════════════════════════════════════════════════════════════ */
+
+.modal__focus-anchor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}

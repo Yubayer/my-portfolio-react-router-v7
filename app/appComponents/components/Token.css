@@ -1,0 +1,1014 @@
+/* FILE: components/Token.css */
+/* ════════════════════════════════════════════════════════════
+   PORTFOLIO UI — PREMIUM DARK GOLD GLASSMORPHISM SYSTEM
+   Aggressive, Modern, Premium Admin/Dashboard Design
+════════════════════════════════════════════════════════════ */
+
+/* ── ANIMATABLE CUSTOM PROPERTIES ── */
+@property --border-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@property --shimmer-pos {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: -60%;
+}
+
+@property --ping-scale {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+}
+
+:root {
+    color-scheme: dark;
+
+    /* ── CORE COLORS ── */
+    --black: #050506;
+    --void: #09090b;
+    --night: #0d0d10;
+    --carbon: #141418;
+    --graphite: #1a1a21;
+    --steel: #23232d;
+    --slate: #2c2c38;
+
+    --gold: #d4a843;
+    --gold-light: #f0cc5e;
+    --gold-soft: #ffdf8b;
+    --gold-deep: #b88622;
+    --gold-glow: rgba(212, 168, 67, 0.18);
+    --gold-border: rgba(212, 168, 67, 0.45);
+
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fbbf24;
+    --info: #60a5fa;
+    --purple: #a78bfa;
+
+    /* ── SURFACES & GLASS ── */
+    --bg-surface: rgba(16, 16, 20, 0.95);
+    --bg-elevated: rgba(23, 23, 29, 0.98);
+    --bg-input: rgba(20, 20, 24, 0.85);
+    --bg-hover: rgba(255, 255, 255, 0.04);
+
+    --glass-bg: rgba(20, 20, 24, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-blur: blur(20px);
+
+    /* ── TEXT ── */
+    --text-primary: #f3efe8;
+    --text-secondary: #c4bfb7;
+    --text-muted: #8b867f;
+    --text-disabled: #55514c;
+    --text-inverse: #1a1203;
+
+    /* ── BORDER ── */
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-default: rgba(255, 255, 255, 0.09);
+    --border-hover: rgba(255, 255, 255, 0.15);
+    --border-strong: rgba(212, 168, 67, 0.3);
+    --border-focus: var(--gold);
+
+    /* ── TYPOGRAPHY ── */
+    --font-body: Inter, system-ui, sans-serif;
+    --font-display: "Clash Display", Inter, sans-serif;
+    --font-mono: ui-monospace, monospace;
+
+    /* ── RADIUS ── */
+    --r-xs: 6px;
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 18px;
+    --r-xl: 24px;
+    --r-full: 9999px;
+
+    /* ── SHADOWS ── */
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+    --shadow-gold: 0 0 0 1px var(--gold-border), 0 0 30px rgba(212, 168, 67, 0.15);
+
+    /* ════════════════════════════════════════════════════════════
+       MOTION SYSTEM
+    ════════════════════════════════════════════════════════════ */
+
+    /* ── DURATION ── */
+    --dur-instant: 80ms;
+    --dur-fast: 140ms;
+    --dur-normal: 220ms;
+    --dur-slow: 340ms;
+    --dur-lazy: 500ms;
+    --dur-crawl: 800ms;
+
+    /* legacy aliases */
+    --motion-fast: 140ms cubic-bezier(0.4, 0, 0.2, 1);
+    --motion-normal: 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    --motion-slow: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* ── EASING ── */
+    --ease-linear: linear;
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-bounce: cubic-bezier(0.34, 1.8, 0.64, 1);
+    --ease-elastic: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    --ease-overshoot: cubic-bezier(0.22, 1.8, 0.36, 1);
+    --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-back-in: cubic-bezier(0.36, 0, 0.66, -0.56);
+    --ease-back-out: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* ── STAGGER DELAYS ── */
+    --stagger-1: 0ms;
+    --stagger-2: 60ms;
+    --stagger-3: 120ms;
+    --stagger-4: 180ms;
+    --stagger-5: 240ms;
+    --stagger-6: 300ms;
+    --stagger-gap: 60ms;
+
+    /* ── FLOAT / BOB ── */
+    --float-distance: -6px;
+    --float-duration: 3.2s;
+    --float-ease: ease-in-out;
+
+    --float-sm-distance: -3px;
+    --float-sm-duration: 2.4s;
+
+    --float-lg-distance: -12px;
+    --float-lg-duration: 4s;
+
+    /* ── FADE ── */
+    --fade-from-opacity: 0;
+    --fade-to-opacity: 1;
+    --fade-duration: var(--dur-normal);
+    --fade-ease: var(--ease-out);
+
+    --fade-distance-sm: 8px;
+    --fade-distance-md: 18px;
+    --fade-distance-lg: 32px;
+
+    /* ── SLIDE ── */
+    --slide-distance-sm: 12px;
+    --slide-distance-md: 24px;
+    --slide-distance-lg: 48px;
+    --slide-duration: var(--dur-normal);
+    --slide-ease: var(--ease-snap);
+
+    /* ── SCALE ── */
+    --scale-from-sm: 0.96;
+    --scale-from-md: 0.88;
+    --scale-from-lg: 0.72;
+    --scale-to: 1;
+    --scale-duration: var(--dur-normal);
+
+    /* ── SHAKE / WIGGLE ── */
+    --shake-distance: 6px;
+    --shake-duration: 400ms;
+    --wiggle-angle: 8deg;
+    --wiggle-duration: 500ms;
+
+    /* ── SPIN / ROTATE ── */
+    --spin-duration: 700ms;
+    --spin-ease: linear;
+    --spin-slow-duration: 2.4s;
+
+    /* ── PING / RIPPLE ── */
+    --ping-duration: 1.4s;
+    --ping-ease: cubic-bezier(0, 0, 0.2, 1);
+    --ping-scale-max: 2;
+    --ping-color: var(--gold-glow);
+
+    --ripple-duration: 600ms;
+    --ripple-ease: var(--ease-out);
+
+    /* ── SKELETON ── */
+    --skeleton-base: rgba(255, 255, 255, 0.05);
+    --skeleton-highlight: rgba(255, 255, 255, 0.10);
+    --skeleton-duration: 1.6s;
+    --skeleton-ease: ease-in-out;
+    --skeleton-radius: var(--r-sm);
+
+    /* ── TYPEWRITER ── */
+    --cursor-color: var(--gold);
+    --cursor-width: 2px;
+    --cursor-duration: 800ms;
+
+    /* ── COLLAPSE / EXPAND ── */
+    --collapse-duration: var(--dur-normal);
+    --collapse-ease: var(--ease-snap);
+
+    /* ── COUNTER / NUMBER ROLL ── */
+    --counter-duration: var(--dur-lazy);
+    --counter-ease: var(--ease-out);
+
+    /* ── PARALLAX ── */
+    --parallax-depth-1: -20px;
+    --parallax-depth-2: -40px;
+    --parallax-depth-3: -70px;
+    --parallax-speed: 0.06;
+
+    /* ── BORDER ANIMATION ── */
+    --border-anim-duration: 2s;
+    --border-anim-ease: ease-in-out;
+    --border-spin-duration: 3s;
+
+    --border-glow-primary: rgba(212, 168, 67, 0.35);
+    --border-glow-success: rgba(74, 222, 128, 0.28);
+    --border-glow-danger: rgba(248, 113, 113, 0.28);
+    --border-glow-warning: rgba(251, 191, 36, 0.28);
+    --border-glow-info: rgba(96, 165, 250, 0.28);
+    --border-glow-purple: rgba(167, 139, 250, 0.28);
+
+    /* ── GRADIENT ANIMATION ── */
+    --gradient-size: 200% 100%;
+    --gradient-duration: 2.5s;
+    --gradient-ease: ease;
+
+    --gradient-gold-start: rgba(212, 168, 67, 0.15);
+    --gradient-gold-mid: rgba(240, 204, 94, 0.30);
+    --gradient-gold-end: rgba(212, 168, 67, 0.15);
+
+    --gradient-aurora-start: rgba(212, 168, 67, 0.12);
+    --gradient-aurora-mid: rgba(167, 139, 250, 0.20);
+    --gradient-aurora-end: rgba(212, 168, 67, 0.12);
+
+    --gradient-fire-start: rgba(248, 113, 113, 0.12);
+    --gradient-fire-mid: rgba(251, 191, 36, 0.22);
+    --gradient-fire-end: rgba(248, 113, 113, 0.12);
+
+    /* ── GRADIENT BORDER ── */
+    --border-gradient-gold: conic-gradient(from var(--border-angle),
+            transparent 20%,
+            var(--gold) 40%,
+            var(--gold-light) 50%,
+            var(--gold) 60%,
+            transparent 80%);
+    --border-gradient-aurora: conic-gradient(from var(--border-angle),
+            transparent 15%,
+            var(--gold-deep) 35%,
+            var(--purple) 50%,
+            var(--gold-deep) 65%,
+            transparent 85%);
+    --border-gradient-danger: conic-gradient(from var(--border-angle),
+            transparent 20%,
+            var(--danger) 40%,
+            rgba(255, 180, 180, 0.9) 50%,
+            var(--danger) 60%,
+            transparent 80%);
+
+    /* ════════════════════════════════════════════════════════════
+       FORM SYSTEM BRIDGE
+       Component aliases → canonical token values.
+       To retheme: change only this section.
+    ════════════════════════════════════════════════════════════ */
+
+    /* accent */
+    --form-accent: var(--gold);
+    --form-accent-bright: var(--gold-light);
+    --form-accent-dim: var(--gold-glow);
+
+    /* borders */
+    --form-border: var(--border-default);
+    --form-border-hover: var(--border-hover);
+
+    /* text */
+    --form-text-primary: var(--text-primary);
+    --form-text-secondary: var(--text-muted);
+
+    /* radius */
+    --form-radius-xs: var(--r-xs);
+    --form-radius-sm: var(--r-sm);
+    --form-radius-md: var(--r-md);
+    --form-radius-lg: var(--r-lg);
+    --form-radius-pill: var(--r-full);
+
+    /* motion */
+    --form-duration: var(--dur-fast);
+    --form-ease: var(--ease-in-out);
+    --form-ease-spring: var(--ease-spring);
+
+    /* interaction */
+    --form-disabled-opacity: 0.38;
+    --form-disabled-cursor: not-allowed;
+
+    /* shadows */
+    --form-shadow-focus: 0 0 0 3px rgba(212, 168, 67, 0.25);
+    --form-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --form-shadow-error: 0 0 0 3px rgba(248, 113, 113, 0.20);
+
+    /* border animation bridge */
+    --form-border-anim-duration: var(--border-anim-duration);
+    --form-border-anim-ease: var(--border-anim-ease);
+    --form-border-glow-primary: var(--border-glow-primary);
+    --form-border-glow-success: var(--border-glow-success);
+    --form-border-glow-danger: var(--border-glow-danger);
+    --form-border-glow-warning: var(--border-glow-warning);
+    --form-border-glow-info: var(--border-glow-info);
+
+    /* gradient animation bridge */
+    --form-gradient-size: var(--gradient-size);
+    --form-gradient-duration: var(--gradient-duration);
+    --form-gradient-ease: var(--gradient-ease);
+    --form-gradient-gold-start: var(--gradient-gold-start);
+    --form-gradient-gold-mid: var(--gradient-gold-mid);
+    --form-gradient-gold-end: var(--gradient-gold-end);
+    --form-gradient-aurora-start: var(--gradient-aurora-start);
+    --form-gradient-aurora-mid: var(--gradient-aurora-mid);
+    --form-gradient-aurora-end: var(--gradient-aurora-end);
+
+    /* gradient border bridge */
+    --form-border-gradient-gold: var(--border-gradient-gold);
+    --form-border-gradient-aurora: var(--border-gradient-aurora);
+    --form-border-gradient-danger: var(--border-gradient-danger);
+    --form-border-angle: var(--border-angle);
+    --form-border-spin-duration: var(--border-spin-duration);
+
+    /* semantic — success */
+    --form-success-bg: rgba(74, 222, 128, 0.09);
+    --form-success-border: rgba(74, 222, 128, 0.28);
+    --form-success-text: var(--success);
+
+    /* semantic — error/danger */
+    --form-error-bg: rgba(248, 113, 113, 0.09);
+    --form-error-border: rgba(248, 113, 113, 0.32);
+    --form-error-text: var(--danger);
+
+    /* semantic — warning */
+    --form-warning-bg: rgba(251, 191, 36, 0.09);
+    --form-warning-border: rgba(251, 191, 36, 0.28);
+    --form-warning-text: var(--warning);
+
+    /* semantic — info */
+    --form-info-bg: rgba(96, 165, 250, 0.09);
+    --form-info-border: rgba(96, 165, 250, 0.28);
+    --form-info-text: var(--info);
+
+    /* badge stack gap color */
+    --badge-stack-bg: var(--void);
+}
+
+/* ════════════════════════════════════════════════════════════
+   GLOBAL RESET & UTILITIES
+════════════════════════════════════════════════════════════ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--void);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+/* ── GLASS ── */
+.glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+}
+
+/* ── GLOW ── */
+.glow-gold {
+    box-shadow: var(--shadow-gold);
+}
+
+/* ════════════════════════════════════════════════════════════
+   ANIMATION UTILITY CLASSES
+════════════════════════════════════════════════════════════ */
+
+/* ── FLOAT / BOB ── */
+.float {
+    animation: float var(--float-duration) var(--float-ease) infinite;
+}
+
+.float-sm {
+    animation: float-sm var(--float-sm-duration) var(--float-ease) infinite;
+}
+
+.float-lg {
+    animation: float-lg var(--float-lg-duration) var(--float-ease) infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(var(--float-distance));
+    }
+}
+
+@keyframes float-sm {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(var(--float-sm-distance));
+    }
+}
+
+@keyframes float-lg {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(var(--float-lg-distance));
+    }
+}
+
+/* ── FADE ── */
+.fade-in {
+    animation: fade-in var(--fade-duration) var(--fade-ease) both;
+}
+
+.fade-in-up {
+    animation: fade-in-up var(--fade-duration) var(--fade-ease) both;
+}
+
+.fade-in-down {
+    animation: fade-in-down var(--fade-duration) var(--fade-ease) both;
+}
+
+.fade-in-scale {
+    animation: fade-in-scale var(--scale-duration) var(--ease-spring) both;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(var(--fade-distance-md));
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in-down {
+    from {
+        opacity: 0;
+        transform: translateY(calc(var(--fade-distance-md) * -1));
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in-scale {
+    from {
+        opacity: 0;
+        transform: scale(var(--scale-from-md));
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ── SLIDE ── */
+.slide-in-left {
+    animation: slide-in-left var(--slide-duration) var(--slide-ease) both;
+}
+
+.slide-in-right {
+    animation: slide-in-right var(--slide-duration) var(--slide-ease) both;
+}
+
+.slide-in-up {
+    animation: slide-in-up var(--slide-duration) var(--slide-ease) both;
+}
+
+.slide-in-down {
+    animation: slide-in-down var(--slide-duration) var(--slide-ease) both;
+}
+
+@keyframes slide-in-left {
+    from {
+        transform: translateX(calc(var(--slide-distance-md) * -1));
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-in-right {
+    from {
+        transform: translateX(var(--slide-distance-md));
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-in-up {
+    from {
+        transform: translateY(var(--slide-distance-md));
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-in-down {
+    from {
+        transform: translateY(calc(var(--slide-distance-md) * -1));
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ── STAGGER HELPERS ── */
+.stagger-1 {
+    animation-delay: var(--stagger-1);
+}
+
+.stagger-2 {
+    animation-delay: var(--stagger-2);
+}
+
+.stagger-3 {
+    animation-delay: var(--stagger-3);
+}
+
+.stagger-4 {
+    animation-delay: var(--stagger-4);
+}
+
+.stagger-5 {
+    animation-delay: var(--stagger-5);
+}
+
+.stagger-6 {
+    animation-delay: var(--stagger-6);
+}
+
+/* ── SHAKE ── */
+.shake {
+    animation: shake var(--shake-duration) var(--ease-snap) both;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    15% {
+        transform: translateX(calc(var(--shake-distance) * -1));
+    }
+
+    30% {
+        transform: translateX(var(--shake-distance));
+    }
+
+    45% {
+        transform: translateX(calc(var(--shake-distance) * -0.7));
+    }
+
+    60% {
+        transform: translateX(calc(var(--shake-distance) * 0.5));
+    }
+
+    75% {
+        transform: translateX(calc(var(--shake-distance) * -0.3));
+    }
+}
+
+/* ── WIGGLE ── */
+.wiggle {
+    animation: wiggle var(--wiggle-duration) var(--ease-spring) both;
+}
+
+@keyframes wiggle {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    20% {
+        transform: rotate(calc(var(--wiggle-angle) * -1));
+    }
+
+    40% {
+        transform: rotate(var(--wiggle-angle));
+    }
+
+    60% {
+        transform: rotate(calc(var(--wiggle-angle) * -0.5));
+    }
+
+    80% {
+        transform: rotate(calc(var(--wiggle-angle) * 0.3));
+    }
+}
+
+/* ── SPIN ── */
+.spin {
+    animation: spin var(--spin-duration) var(--spin-ease) infinite;
+}
+
+.spin-slow {
+    animation: spin var(--spin-slow-duration) var(--spin-ease) infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── BOUNCE ── */
+.bounce {
+    animation: bounce 800ms var(--ease-bounce) infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        animation-timing-function: var(--ease-in);
+    }
+
+    50% {
+        transform: translateY(-10px);
+        animation-timing-function: var(--ease-out);
+    }
+}
+
+/* ── PING ── */
+.ping {
+    position: relative;
+    display: inline-flex;
+}
+
+.ping::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--ping-color);
+    animation: ping var(--ping-duration) var(--ping-ease) infinite;
+}
+
+@keyframes ping {
+    0% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: scale(var(--ping-scale-max));
+        opacity: 0;
+    }
+}
+
+/* ── RIPPLE ── */
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    transform: scale(0);
+    opacity: 1;
+    animation: ripple var(--ripple-duration) var(--ripple-ease) forwards;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+/* ── PULSE (opacity) ── */
+.pulse {
+    animation: pulse 2s var(--ease-in-out) infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+}
+
+/* ── SKELETON ── */
+.skeleton {
+    background: var(--skeleton-base);
+    border-radius: var(--skeleton-radius);
+    position: relative;
+    overflow: hidden;
+}
+
+.skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            var(--skeleton-highlight) 50%,
+            transparent 100%);
+    animation: skeleton-sweep var(--skeleton-duration) var(--skeleton-ease) infinite;
+}
+
+@keyframes skeleton-sweep {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* ── TYPEWRITER CURSOR ── */
+.cursor {
+    display: inline-block;
+    width: var(--cursor-width);
+    height: 1.1em;
+    background: var(--cursor-color);
+    vertical-align: text-bottom;
+    margin-left: 2px;
+    animation: cursor-blink var(--cursor-duration) step-end infinite;
+}
+
+@keyframes cursor-blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ── BORDER ANIMATION ── */
+.border-pulse-gold {
+    animation: border-pulse-gold var(--border-anim-duration) var(--border-anim-ease) infinite;
+}
+
+.border-pulse-success {
+    animation: border-pulse-success var(--border-anim-duration) var(--border-anim-ease) infinite;
+}
+
+.border-pulse-danger {
+    animation: border-pulse-danger calc(var(--border-anim-duration) * 0.9) var(--border-anim-ease) infinite;
+}
+
+.border-pulse-warning {
+    animation: border-pulse-warning var(--border-anim-duration) var(--border-anim-ease) infinite;
+}
+
+.border-pulse-info {
+    animation: border-pulse-info var(--border-anim-duration) var(--border-anim-ease) infinite;
+}
+
+@keyframes border-pulse-gold {
+
+    0%,
+    100% {
+        border-color: var(--gold-border);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--gold-light);
+        box-shadow: 0 0 14px var(--border-glow-primary);
+    }
+}
+
+@keyframes border-pulse-success {
+
+    0%,
+    100% {
+        border-color: rgba(74, 222, 128, 0.28);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--success);
+        box-shadow: 0 0 14px var(--border-glow-success);
+    }
+}
+
+@keyframes border-pulse-danger {
+
+    0%,
+    100% {
+        border-color: rgba(248, 113, 113, 0.32);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--danger);
+        box-shadow: 0 0 14px var(--border-glow-danger);
+    }
+}
+
+@keyframes border-pulse-warning {
+
+    0%,
+    100% {
+        border-color: rgba(251, 191, 36, 0.28);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--warning);
+        box-shadow: 0 0 14px var(--border-glow-warning);
+    }
+}
+
+@keyframes border-pulse-info {
+
+    0%,
+    100% {
+        border-color: rgba(96, 165, 250, 0.28);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: var(--info);
+        box-shadow: 0 0 14px var(--border-glow-info);
+    }
+}
+
+/* spinning gradient border */
+.border-spin {
+    position: relative;
+    border: none !important;
+    background: var(--carbon);
+    isolation: isolate;
+}
+
+.border-spin::before {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    border-radius: inherit;
+    background: var(--border-gradient-gold);
+    animation: border-spin var(--border-spin-duration) linear infinite;
+    z-index: -1;
+}
+
+.border-spin::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    background: var(--carbon);
+    z-index: -1;
+}
+
+.border-spin-aurora::before {
+    background: var(--border-gradient-aurora);
+}
+
+.border-spin-danger::before {
+    background: var(--border-gradient-danger);
+}
+
+@keyframes border-spin {
+    to {
+        --border-angle: 360deg;
+    }
+}
+
+/* ── GRADIENT ANIMATION ── */
+.gradient-gold {
+    background: linear-gradient(90deg, var(--gradient-gold-start), var(--gradient-gold-mid), var(--gradient-gold-end));
+    background-size: var(--gradient-size);
+    animation: gradient-flow var(--gradient-duration) var(--gradient-ease) infinite;
+}
+
+.gradient-aurora {
+    background: linear-gradient(90deg, var(--gradient-aurora-start), var(--gradient-aurora-mid), var(--gradient-aurora-end));
+    background-size: var(--gradient-size);
+    animation: gradient-flow var(--gradient-duration) var(--gradient-ease) infinite;
+}
+
+.gradient-fire {
+    background: linear-gradient(90deg, var(--gradient-fire-start), var(--gradient-fire-mid), var(--gradient-fire-end));
+    background-size: var(--gradient-size);
+    animation: gradient-flow calc(var(--gradient-duration) * 0.85) var(--gradient-ease) infinite;
+}
+
+@keyframes gradient-flow {
+    0% {
+        background-position: 200% 50%;
+    }
+
+    100% {
+        background-position: -200% 50%;
+    }
+}
+
+/* ── SHIMMER SWEEP ── */
+.shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.07) 50%, transparent 100%);
+    animation: shimmer-sweep 1.8s ease-in-out infinite;
+}
+
+@keyframes shimmer-sweep {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* ════════════════════════════════════════════════════════════
+   REDUCED MOTION
+════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════
+   SCROLLBAR
+════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 999px;
+}

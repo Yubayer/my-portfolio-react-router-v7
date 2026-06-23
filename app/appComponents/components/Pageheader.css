@@ -1,0 +1,100 @@
+/* FILE: components/PageHeader/PageHeader.css */
+
+.pui-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 0 20px;
+    border-bottom: 1px solid var(--border-subtle);
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+/* ── Left block ─────────────────────────────────────────────── */
+.pui-page-header__left {
+    flex: 1;
+    min-width: 0;
+}
+
+.pui-page-header__meta {
+    margin-bottom: 8px;
+}
+
+/* breadcrumbs live here */
+
+.pui-page-header__title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.pui-page-header__title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin: 0;
+    letter-spacing: -0.3px;
+}
+
+.pui-page-header__badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pui-page-header__subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 6px 0 0;
+    line-height: 1.6;
+}
+
+/* ── Right block (actions) ──────────────────────────────────── */
+.pui-page-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+/* ── Size variants ──────────────────────────────────────────── */
+.pui-page-header--sm .pui-page-header__title {
+    font-size: 20px;
+}
+
+.pui-page-header--lg .pui-page-header__title {
+    font-size: 32px;
+}
+
+/* ── Flush variant (no bottom border) ──────────────────────── */
+.pui-page-header--flush {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* ── Back button ────────────────────────────────────────────── */
+.pui-page-header__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px 0;
+    margin-bottom: 8px;
+    transition: color var(--motion-fast) ease;
+}
+
+.pui-page-header__back:hover {
+    color: var(--accent);
+}

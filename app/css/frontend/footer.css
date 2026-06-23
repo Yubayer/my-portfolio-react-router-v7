@@ -1,0 +1,365 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Footer.css
+   Standalone footer component styles.
+   Import only in: app/components/frontend/Footer/index.jsx
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Design tokens (footer-scoped)
+───────────────────────────────────────────────────────────────────────────── */
+
+.ftr {
+    --ftr-gold: #c9a84c;
+    --ftr-gold-light: #d4a94f;
+    --ftr-gold-dim: #c9a84c1a;
+    --ftr-gold-mid: #c9a84c44;
+    --ftr-gold-glow: #c9a84c0e;
+    --ftr-bg: #0d0d16;
+    --ftr-border: rgba(255, 255, 255, 0.06);
+    --ftr-border-gold: rgba(201, 168, 76, 0.2);
+    --ftr-text: #e4e4e8;
+    --ftr-text-muted: #6b6b7a;
+    --ftr-text-dim: #3a3a48;
+    --ftr-green: #4ade80;
+    --ftr-font-display: 'Oxanium', monospace;
+    --ftr-font-body: 'DM Sans', system-ui, sans-serif;
+    --ftr-ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ftr-t: 0.22s var(--ftr-ease-out);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Footer shell
+───────────────────────────────────────────────────────────────────────────── */
+
+.ftr {
+    background: var(--ftr-bg);
+    border-top: 1px solid var(--ftr-border);
+    font-family: var(--ftr-font-body);
+    color: var(--ftr-text);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Top shimmer line */
+.ftr::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ftr-gold-mid), transparent);
+    pointer-events: none;
+}
+
+/* ── Ambient glow orb ── */
+.ftr-glow {
+    position: absolute;
+    width: 500px;
+    height: 300px;
+    top: -160px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse, var(--ftr-gold-glow) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Footer top — main grid
+───────────────────────────────────────────────────────────────────────────── */
+
+.ftr-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 3.5rem);
+    position: relative;
+    z-index: 1;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Brand column
+───────────────────────────────────────────────────────────────────────────── */
+
+.ftr-brand {}
+
+.ftr-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+    margin-bottom: 1rem;
+}
+
+.ftr-logo-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #1e1e2a, #14141e);
+    border: 1px solid var(--ftr-border-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ftr-gold);
+    box-shadow: 0 0 16px var(--ftr-gold-glow);
+    flex-shrink: 0;
+    transition: box-shadow var(--ftr-t);
+}
+
+.ftr-logo:hover .ftr-logo-mark {
+    box-shadow: 0 0 28px var(--ftr-gold-mid);
+}
+
+.ftr-logo-text {
+    font-family: var(--ftr-font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ftr-text);
+    letter-spacing: 0.02em;
+}
+
+.ftr-logo-dot {
+    color: var(--ftr-gold);
+}
+
+.ftr-desc {
+    font-size: 0.82rem;
+    color: var(--ftr-text-muted);
+    line-height: 1.8;
+    max-width: 240px;
+    margin-bottom: 1.5rem;
+}
+
+/* ── Social icons ── */
+.ftr-social {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.ftr-social-link {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--ftr-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ftr-text-muted);
+    text-decoration: none;
+    transition:
+        color var(--ftr-t),
+        border-color var(--ftr-t),
+        background var(--ftr-t),
+        transform 0.18s var(--ftr-ease-out);
+}
+
+.ftr-social-link:hover {
+    color: var(--ftr-gold-light);
+    border-color: var(--ftr-border-gold);
+    background: var(--ftr-gold-dim);
+    transform: translateY(-2px);
+}
+
+/* ── Availability badge ── */
+.ftr-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.875rem;
+    background: rgba(74, 222, 128, 0.07);
+    border: 1px solid rgba(74, 222, 128, 0.2);
+    border-radius: 999px;
+    font-family: var(--ftr-font-display);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ftr-green);
+}
+
+.ftr-badge-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ftr-green);
+    box-shadow: 0 0 6px var(--ftr-green);
+    animation: ftrPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes ftrPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.65);
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Nav columns
+───────────────────────────────────────────────────────────────────────────── */
+
+.ftr-col {}
+
+.ftr-col-title {
+    font-family: var(--ftr-font-display);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ftr-text-muted);
+    margin-bottom: 1.125rem;
+    display: block;
+}
+
+.ftr-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+.ftr-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    font-size: 0.825rem;
+    color: var(--ftr-text-muted);
+    text-decoration: none;
+    position: relative;
+    transition: color var(--ftr-t), padding-left var(--ftr-t);
+}
+
+/* Animated gold dash */
+.ftr-link::before {
+    content: '';
+    width: 0;
+    height: 1.5px;
+    background: var(--ftr-gold);
+    margin-right: 0;
+    flex-shrink: 0;
+    transition:
+        width 0.22s var(--ftr-ease-out),
+        margin-right 0.22s var(--ftr-ease-out),
+        opacity 0.22s ease;
+    opacity: 0;
+    border-radius: 1px;
+    align-self: center;
+}
+
+.ftr-link:hover {
+    color: var(--ftr-text);
+    padding-left: 0.5rem;
+}
+
+.ftr-link:hover::before {
+    width: 8px;
+    margin-right: 0.375rem;
+    opacity: 1;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Footer bottom bar
+───────────────────────────────────────────────────────────────────────────── */
+
+.ftr-bottom {
+    border-top: 1px solid var(--ftr-border);
+    padding: 1.125rem clamp(1.25rem, 5vw, 3.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.ftr-copy {
+    font-size: 0.73rem;
+    color: var(--ftr-text-dim);
+    font-family: var(--ftr-font-display);
+    letter-spacing: 0.04em;
+}
+
+.ftr-copy-accent {
+    color: var(--ftr-gold);
+}
+
+/* Tech badges */
+.ftr-tech {
+    display: flex;
+    gap: 0.375rem;
+    align-items: center;
+}
+
+.ftr-tech-badge {
+    font-size: 0.6rem;
+    font-family: var(--ftr-font-display);
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--ftr-text-dim);
+}
+
+/* Bottom nav links */
+.ftr-bottom-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.ftr-bottom-link {
+    font-size: 0.72rem;
+    color: var(--ftr-text-dim);
+    text-decoration: none;
+    font-family: var(--ftr-font-display);
+    letter-spacing: 0.05em;
+    transition: color var(--ftr-t);
+}
+
+.ftr-bottom-link:hover {
+    color: var(--ftr-gold-light);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Responsive
+───────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+    .ftr-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem 2.5rem;
+    }
+
+    .ftr-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .ftr-top {
+        grid-template-columns: 1fr;
+    }
+
+    .ftr-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.875rem;
+    }
+
+    .ftr-tech {
+        display: none;
+    }
+
+    .ftr-bottom-links {
+        flex-wrap: wrap;
+        gap: 0.875rem;
+    }
+}

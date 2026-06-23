@@ -1,0 +1,96 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   footer.css
+   Dashboard footer component styles.
+   Import only in: app/dashboardComponents/Footer/index.jsx
+───────────────────────────────────────────────────────────────────────────── */
+
+.ds-footer {
+    height: 48px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.75rem;
+    gap: 1rem;
+    flex-shrink: 0;
+    position: relative;
+}
+
+/* Subtle gold top shimmer */
+.ds-footer::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 30%;
+    right: 30%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.25), transparent);
+    pointer-events: none;
+}
+
+.ds-footer-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    color: #3a3a48;
+    font-family: 'Oxanium', monospace;
+    letter-spacing: 0.06em;
+}
+
+.ds-footer-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 6px #4ade80;
+    animation: footerDotPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes footerDotPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(0.7);
+    }
+}
+
+.ds-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.68rem;
+    color: #3a3a48;
+    font-family: 'Oxanium', monospace;
+    letter-spacing: 0.05em;
+}
+
+.ds-footer-link {
+    color: #3a3a48;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.ds-footer-link:hover {
+    color: #d4a94f;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Responsive
+───────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .ds-footer {
+        padding: 0 1rem;
+    }
+
+    .ds-footer-right {
+        display: none;
+    }
+}

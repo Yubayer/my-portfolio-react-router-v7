@@ -1,0 +1,141 @@
+/* FILE: components/ProgressBar/ProgressBar.css */
+
+.prog {
+    width: 100%;
+}
+
+/* Header row (label + value) */
+.prog__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.prog__label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.prog__value {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+/* Track */
+.prog__track {
+    width: 100%;
+    overflow: hidden;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-full);
+}
+
+.prog__track--xs {
+    height: 4px;
+}
+
+.prog__track--sm {
+    height: 6px;
+}
+
+.prog__track--md {
+    height: 10px;
+}
+
+.prog__track--lg {
+    height: 14px;
+}
+
+.prog__track--xl {
+    height: 18px;
+}
+
+/* Fill bar */
+.prog__fill {
+    height: 100%;
+    border-radius: var(--r-full);
+    transition: width 0.55s var(--motion-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Color variants */
+.prog__fill--success {
+    background: linear-gradient(90deg, var(--success), #22c55e);
+}
+
+.prog__fill--danger {
+    background: linear-gradient(90deg, var(--danger), #ef4444);
+}
+
+.prog__fill--warning {
+    background: linear-gradient(90deg, var(--warning), #facc15);
+}
+
+.prog__fill--info {
+    background: linear-gradient(90deg, var(--info), #3b82f6);
+}
+
+.prog__fill--accent {
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    box-shadow: 0 0 20px rgba(212, 168, 67, 0.25);
+}
+
+.prog__fill--purple {
+    background: linear-gradient(90deg, var(--purple), #a78bfa);
+}
+
+/* Striped overlay */
+.prog__fill--striped::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(45deg,
+        transparent 0 8px,
+        rgba(255, 255, 255, 0.12) 8px 16px);
+}
+
+/* Animated stripe */
+.prog__fill--animated::after {
+    animation: stripe-scroll 1s linear infinite;
+}
+
+@keyframes stripe-scroll {
+    to {
+        background-position: 32px 0;
+    }
+}
+
+/* Stacked / multi-segment row */
+.prog-multi {
+    display: flex;
+    width: 100%;
+    border-radius: var(--r-full);
+    overflow: hidden;
+    gap: 3px;
+}
+
+.prog-multi__seg {
+    height: 10px;
+    transition: width 0.55s var(--motion-normal);
+    border-radius: var(--r-full);
+}
+
+/* Step indicators below bar */
+.prog__steps {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.prog__step-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}

@@ -1,0 +1,327 @@
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 6px 0;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background var(--dur-fast, 140ms) var(--ease-in-out);
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.list-hover .list-item:hover {
+    background: rgba(255, 255, 255, 0.025);
+    cursor: pointer;
+}
+
+.list-compact .list-item {
+    padding: 9px 20px;
+    gap: 12px;
+}
+
+.list-flush .list-item {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.list-item-marker {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.list-item-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.list-item-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary, #f3efe8);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.list-item-desc {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-muted, #8b867f);
+    margin-top: 3px;
+    line-height: 1.4;
+}
+
+.list-item-end {
+    flex-shrink: 0;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ── DOT ── */
+.list-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--text-muted, #8b867f);
+}
+
+.list-dot-primary {
+    background: var(--gold, #d4a843);
+    box-shadow: 0 0 6px rgba(212, 168, 67, 0.45);
+}
+
+.list-dot-success {
+    background: var(--success, #4ade80);
+    box-shadow: 0 0 6px rgba(74, 222, 128, 0.50);
+}
+
+.list-dot-danger {
+    background: var(--danger, #f87171);
+    box-shadow: 0 0 6px rgba(248, 113, 113, 0.45);
+}
+
+.list-dot-warning {
+    background: var(--warning, #fbbf24);
+    box-shadow: 0 0 6px rgba(251, 191, 36, 0.40);
+}
+
+.list-dot-info {
+    background: var(--info, #60a5fa);
+    box-shadow: 0 0 6px rgba(96, 165, 250, 0.40);
+}
+
+/* ── DOT ANIMATIONS ── */
+.list-dot-live {
+    animation: list-dot-live 1.5s ease-in-out infinite;
+}
+
+.list-dot-ping {
+    position: relative;
+}
+
+.list-dot-ping::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: inherit;
+    opacity: 0.5;
+    animation: list-dot-ping 1.4s ease-out infinite;
+}
+
+.list-dot-blink {
+    animation: list-dot-blink 1s step-end infinite;
+}
+
+@keyframes list-dot-live {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.65);
+    }
+}
+
+@keyframes list-dot-ping {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+@keyframes list-dot-blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ── NUMBER MARKER ── */
+.list-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted, #8b867f);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition:
+        border-color var(--dur-fast, 140ms) var(--ease-in-out),
+        background var(--dur-fast, 140ms) var(--ease-in-out),
+        color var(--dur-fast, 140ms) var(--ease-in-out);
+}
+
+.list-num-active {
+    border-color: var(--gold, #d4a843);
+    background: rgba(212, 168, 67, 0.10);
+    color: var(--gold-light, #f0cc5e);
+}
+
+.list-num-done {
+    border-color: rgba(74, 222, 128, 0.40);
+    background: rgba(74, 222, 128, 0.08);
+    color: var(--success, #4ade80);
+}
+
+/* ── ICON MARKER ── */
+.list-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted, #8b867f);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.list-icon svg {
+    width: 15px;
+    height: 15px;
+    stroke-width: 2;
+}
+
+.list-icon-sm {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+}
+
+.list-icon-sm svg {
+    width: 12px;
+    height: 12px;
+}
+
+.list-icon-lg {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+}
+
+.list-icon-lg svg {
+    width: 18px;
+    height: 18px;
+}
+
+.list-icon-primary {
+    background: rgba(212, 168, 67, 0.12);
+    border-color: rgba(212, 168, 67, 0.35);
+    color: var(--gold-light, #f0cc5e);
+}
+
+.list-icon-success {
+    background: rgba(74, 222, 128, 0.10);
+    border-color: rgba(74, 222, 128, 0.28);
+    color: var(--success, #4ade80);
+}
+
+.list-icon-danger {
+    background: rgba(248, 113, 113, 0.10);
+    border-color: rgba(248, 113, 113, 0.28);
+    color: var(--danger, #f87171);
+}
+
+.list-icon-warning {
+    background: rgba(251, 191, 36, 0.10);
+    border-color: rgba(251, 191, 36, 0.28);
+    color: var(--warning, #fbbf24);
+}
+
+.list-icon-info {
+    background: rgba(96, 165, 250, 0.10);
+    border-color: rgba(96, 165, 250, 0.28);
+    color: var(--info, #60a5fa);
+}
+
+/* ── ITEM-LEVEL ANIMATIONS ── */
+.list-item-fade-in {
+    animation: list-fade-in var(--dur-normal, 220ms) var(--ease-out, cubic-bezier(0, 0, 0.2, 1)) both;
+}
+
+.list-item-slide-up {
+    animation: list-slide-up var(--dur-normal, 220ms) var(--ease-snap, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.list-item-slide-left {
+    animation: list-slide-left var(--dur-normal, 220ms) var(--ease-snap, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+@keyframes list-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes list-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes list-slide-left {
+    from {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ── DISABLED ── */
+.list-item-disabled {
+    opacity: var(--form-disabled-opacity, 0.38);
+    pointer-events: none;
+}

@@ -1,0 +1,781 @@
+/* FILE: components/Card/Card.css */
+
+/* ─────────────────────────────────────────────────────────────
+   CARD BASE
+───────────────────────────────────────────────────────────── */
+.card {
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    transition:
+        border-color var(--motion-fast),
+        box-shadow var(--motion-fast),
+        transform var(--motion-fast),
+        background var(--motion-fast);
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   HOVER STATES
+───────────────────────────────────────────────────────────── */
+.card--hoverable:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    background: rgba(23, 23, 29, 1);
+}
+
+.card--interactive {
+    cursor: pointer;
+}
+
+.card--interactive:hover {
+    border-color: var(--gold-border);
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-3px);
+}
+
+.card--interactive:active {
+    transform: translateY(-1px);
+}
+
+.card--interactive:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   STATE VARIANTS
+───────────────────────────────────────────────────────────── */
+.card--selected {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 0 2px var(--gold-glow) !important;
+}
+
+.card--glow {
+    box-shadow: 0 0 40px var(--gold-glow);
+    border-color: var(--gold-border);
+}
+
+.card--disabled {
+    opacity: 0.38;
+    pointer-events: none;
+    cursor: not-allowed;
+    user-select: none;
+}
+
+/* Muted — visually dimmed but still interactive (e.g. hidden plans) */
+.card--muted {
+    opacity: 0.5;
+    filter: saturate(0.4);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   STATUS ACCENT BAR (left edge)
+───────────────────────────────────────────────────────────── */
+.card--status::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 3px;
+    border-radius: var(--r-lg) 0 0 var(--r-lg);
+}
+
+.card--status-success::before {
+    background: var(--success);
+}
+
+.card--status-danger::before {
+    background: var(--danger);
+}
+
+.card--status-warning::before {
+    background: var(--warning);
+}
+
+.card--status-info::before {
+    background: var(--info);
+}
+
+.card--status-purple::before {
+    background: var(--purple);
+}
+
+.card--status-gold::before {
+    background: var(--gold);
+}
+
+.card--status .card__head,
+.card--status .card__body,
+.card--status .card__foot {
+    padding-left: calc(var(--card-status-offset, 16px) + 3px);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   FLOAT BADGE  (outside-card top-center label, e.g. "Popular")
+───────────────────────────────────────────────────────────── */
+.card__float-badge-wrap {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    white-space: nowrap;
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* parent needs overflow: visible for float badge */
+
+
+/* ─────────────────────────────────────────────────────────────
+   LOADING SKELETON
+───────────────────────────────────────────────────────────── */
+.card--loading {
+    pointer-events: none;
+}
+
+.card__skeleton {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--r-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.card__skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.07) 50%,
+            transparent 100%);
+    animation: card-skeleton-sweep 1.6s ease-in-out infinite;
+}
+
+@keyframes card-skeleton-sweep {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.card__skeleton--title {
+    height: 14px;
+    width: 55%;
+    margin-bottom: 8px;
+}
+
+.card__skeleton--sub {
+    height: 11px;
+    width: 35%;
+}
+
+.card__skeleton--line {
+    height: 11px;
+    width: 100%;
+    margin-bottom: 6px;
+}
+
+.card__skeleton--line-sm {
+    height: 11px;
+    width: 70%;
+    margin-bottom: 6px;
+}
+
+.card__skeleton--image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+}
+
+.card__skeleton--avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.card__skeleton--badge {
+    height: 20px;
+    width: 60px;
+    border-radius: var(--r-full);
+}
+
+.card__skeleton--meta {
+    height: 11px;
+    width: 80px;
+    border-radius: var(--r-sm);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   COLLAPSIBLE
+───────────────────────────────────────────────────────────── */
+.card--collapsible .card__head {
+    cursor: pointer;
+    user-select: none;
+}
+
+.card--collapsible .card__head:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.card__collapse-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    transition: transform var(--motion-fast), color var(--motion-fast);
+}
+
+.card__collapse-icon svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.card--collapsible.card--open .card__collapse-icon {
+    transform: rotate(180deg);
+    color: var(--text-secondary);
+}
+
+.card__collapsible-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card--open .card__collapsible-body {
+    grid-template-rows: 1fr;
+}
+
+.card__collapsible-inner {
+    overflow: hidden;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CARD HEADER
+───────────────────────────────────────────────────────────── */
+.card__head {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    border-bottom: 1.5px solid var(--border-subtle);
+    gap: 10px;
+    min-width: 0;
+}
+
+.card__head:last-child {
+    border-bottom: none;
+}
+
+/* left slot — drag handle, avatar, icon, checkbox, index */
+.card__left-action {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: var(--text-muted);
+}
+
+.card__title-group {
+    min-width: 0;
+    flex: 1;
+}
+
+.card__title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card__subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* header meta — middle slot: timestamp, progress, custom content */
+.card__head-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* header right actions */
+.card__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* badge shorthand */
+.card__head-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: var(--r-full);
+    flex-shrink: 0;
+}
+
+.card__head-badge--success {
+    background: rgba(74, 222, 128, 0.12);
+    color: var(--success);
+    border: 1px solid rgba(74, 222, 128, 0.25);
+}
+
+.card__head-badge--danger {
+    background: rgba(248, 113, 113, 0.12);
+    color: var(--danger);
+    border: 1px solid rgba(248, 113, 113, 0.25);
+}
+
+.card__head-badge--warning {
+    background: rgba(251, 191, 36, 0.12);
+    color: var(--warning);
+    border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.card__head-badge--info {
+    background: rgba(96, 165, 250, 0.12);
+    color: var(--info);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+}
+
+.card__head-badge--purple {
+    background: rgba(167, 139, 250, 0.12);
+    color: var(--purple);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+}
+
+.card__head-badge--gold {
+    background: var(--gold-glow);
+    color: var(--gold-light);
+    border: 1px solid var(--gold-border);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   HOVER ACTIONS  (reveal on card hover — top-right corner)
+───────────────────────────────────────────────────────────── */
+.card__hover-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+        opacity var(--motion-fast),
+        transform var(--motion-fast);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.card:hover .card__hover-actions {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   IMAGE ACTIONS  (reveal on image hover — center of image)
+───────────────────────────────────────────────────────────── */
+.card__image-actions {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(5, 5, 6, 0.55);
+    opacity: 0;
+    transition: opacity var(--motion-fast);
+    z-index: 2;
+}
+
+.card__image-wrap:hover .card__image-actions {
+    opacity: 1;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CARD BODY
+───────────────────────────────────────────────────────────── */
+.card__body {
+    padding: 18px 20px;
+    flex: 1;
+}
+
+.card__body--flush {
+    padding: 0;
+}
+
+.card__body--compact {
+    padding: 10px 14px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CARD FOOTER
+───────────────────────────────────────────────────────────── */
+.card__foot {
+    padding: 12px 18px;
+    border-top: 1.5px solid var(--border-subtle);
+    background: rgba(0, 0, 0, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* footer left slot — date, meta text, custom content */
+.card__foot-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    min-width: 0;
+    flex: 1;
+}
+
+/* footer right slot — icon action buttons */
+.card__foot-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+/* full-width footer button area */
+.card__foot--full {
+    padding: 0;
+    background: transparent;
+    border-top: 1.5px solid var(--border-subtle);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   COVER IMAGE
+───────────────────────────────────────────────────────────── */
+.card__image-wrap {
+    position: relative;
+    overflow: hidden;
+    display: block;
+}
+
+.card__image {
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card--interactive:hover .card__image,
+.card--hoverable:hover .card__image {
+    transform: scale(1.03);
+}
+
+.card__image--16-9 {
+    aspect-ratio: 16 / 9;
+}
+
+.card__image--4-3 {
+    aspect-ratio: 4 / 3;
+}
+
+.card__image--1-1 {
+    aspect-ratio: 1 / 1;
+}
+
+.card__image--3-2 {
+    aspect-ratio: 3 / 2;
+}
+
+.card__image--21-9 {
+    aspect-ratio: 21 / 9;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   MEDIA OVERLAY  (gradient + title/subtitle on image)
+───────────────────────────────────────────────────────────── */
+.card__media-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            rgba(5, 5, 6, 0.92) 0%,
+            rgba(5, 5, 6, 0.4) 45%,
+            transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px 18px;
+    gap: 3px;
+    pointer-events: none;
+}
+
+.card__overlay-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.card__overlay-title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+.card__overlay-subtitle {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   STAT VARIANT
+───────────────────────────────────────────────────────────── */
+.card__stat-value {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+    color: var(--gold-light);
+    letter-spacing: -0.02em;
+}
+
+.card__stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.card__stat-change {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.card__stat-change--up {
+    color: var(--success);
+}
+
+.card__stat-change--down {
+    color: var(--danger);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CARD GROUP
+───────────────────────────────────────────────────────────── */
+.card-group {
+    display: grid;
+    grid-template-columns: repeat(var(--cg-cols, 1), minmax(0, 1fr));
+    gap: var(--cg-row-gap, var(--cg-gap, 16px)) var(--cg-col-gap, var(--cg-gap, 16px));
+    align-items: stretch;
+}
+
+.card-group--auto-height {
+    align-items: start;
+}
+
+.card-group--masonry {
+    display: block;
+    columns: var(--cg-cols, 3);
+    column-gap: var(--cg-gap, 16px);
+}
+
+.card-group--masonry>.card {
+    break-inside: avoid;
+    margin-bottom: var(--cg-gap, 16px);
+}
+
+/* divided vertical */
+.card-group--divided {
+    gap: 0;
+}
+
+.card-group--divided>.card {
+    border-radius: 0;
+    border-bottom-width: 0;
+}
+
+.card-group--divided>.card:first-child {
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+
+.card-group--divided>.card:last-child {
+    border-radius: 0 0 var(--r-lg) var(--r-lg);
+    border-bottom-width: 1.5px;
+}
+
+.card-group--divided>.card:only-child {
+    border-radius: var(--r-lg);
+    border-bottom-width: 1.5px;
+}
+
+/* divided horizontal row */
+.card-group--divided.card-group--row {
+    grid-auto-flow: column;
+    grid-template-rows: 1fr;
+}
+
+.card-group--divided.card-group--row>.card {
+    border-radius: 0;
+    border-bottom-width: 1.5px;
+    border-right-width: 0;
+}
+
+.card-group--divided.card-group--row>.card:first-child {
+    border-radius: var(--r-lg) 0 0 var(--r-lg);
+}
+
+.card-group--divided.card-group--row>.card:last-child {
+    border-radius: 0 var(--r-lg) var(--r-lg) 0;
+    border-right-width: 1.5px;
+}
+
+/* gap presets */
+.card-group--gap-xs {
+    --cg-gap: 6px;
+}
+
+.card-group--gap-sm {
+    --cg-gap: 10px;
+}
+
+.card-group--gap-md {
+    --cg-gap: 16px;
+}
+
+.card-group--gap-lg {
+    --cg-gap: 24px;
+}
+
+.card-group--gap-xl {
+    --cg-gap: 36px;
+}
+
+/* responsive breakpoints — CSS-driven from data attrs written by CardGroup */
+@media (max-width: 479px) {
+    .card-group[data-cols-sm] {
+        --cg-cols: var(--cg-cols-sm, 1);
+    }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+    .card-group[data-cols-md] {
+        --cg-cols: var(--cg-cols-md, 2);
+    }
+}
+
+@media (min-width: 768px) {
+    .card-group[data-cols-lg] {
+        --cg-cols: var(--cg-cols-lg, 3);
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   FULL-CARD OVERLAY  (card__overlay — via overlay prop)
+   Renders as a direct child of .card so it covers
+   header + body together. Fades in on card hover.
+───────────────────────────────────────────────────────────── */
+.card__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: rgba(10, 12, 18, 0.55);
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+    z-index: 4;
+    box-sizing: border-box;
+}
+
+.card--hoverable:hover .card__overlay,
+.card--interactive:hover .card__overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ── Grip handle — hidden until card hover ── */
+.card-grip {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.card--hoverable:hover .card-grip,
+.card--interactive:hover .card-grip {
+    opacity: 1;
+}
+
+/* ── Overlay clip wrapper — ensures overlay never bleeds outside card ── */
+.card__overlay-clip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.card__overlay-clip .card__overlay {
+    pointer-events: none;
+    border-radius: 0;
+}
+
+.card--hoverable:hover .card__overlay-clip .card__overlay,
+.card--interactive:hover .card__overlay-clip .card__overlay {
+    opacity: 1;
+    pointer-events: auto;
+}

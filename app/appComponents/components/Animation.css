@@ -1,0 +1,813 @@
+/* FILE: components/Animation.css
+ * ════════════════════════════════════════════════════════════
+ * SHARED ANIMATION LIBRARY
+ * Import once at the app root. All components use classes from here.
+ *
+ * Usage:
+ *   Border spin  → add class  `anim-spin-{color}`          to any element
+ *   Plain spin   → add class  `anim-spin-{color}-plain`    to any element
+ *   Border pulse → add class  `anim-pulse-{color}`         to any element
+ *   Entry        → add class  `anim-{fade-in|slide-up|pop|slide-left|slide-right}`
+ *   Continuous   → add class  `anim-{float|bounce|wiggle|shake|pulse-opacity}`
+ *   Skeleton     → add class  `anim-skeleton`              to placeholder elements
+ *   Shimmer      → add class  `anim-shimmer`               to any element
+ *   Cursor       → add class  `anim-cursor`                to a caret element
+ *
+ * Per-component bg fix for spin animations:
+ *   Set CSS var  --anim-inner-bg  on the element to match its background.
+ *   e.g. style={{ '--anim-inner-bg': '#1c1c22' }}
+ *   Default fallback: #141418
+ * ════════════════════════════════════════════════════════════ */
+
+/* ── @property for animatable angle ── */
+@property --border-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+/* ════════════════════════════════════════════════════════════
+   BORDER SPIN
+   Technique:
+     ::before  inset:-1.5px  z-index:-2  → conic gradient ring
+     ::after   inset:0       z-index:-1  → solid fill, covers interior
+   Only the 1.5px border strip is visible.
+   Set --anim-border-width to match element border (default 1.5px).
+   Set --anim-inner-bg     to match element background (default #141418).
+════════════════════════════════════════════════════════════ */
+
+[class*="anim-spin-"] {
+    border: var(--anim-border-width, 1.5px) solid transparent !important;
+    background-clip: border-box;
+    position: relative;
+    z-index: 0;
+}
+
+[class*="anim-spin-"]::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--anim-border-width, 1.5px) * -1);
+    border-radius: inherit;
+    z-index: -2;
+    animation: anim-conic-spin var(--anim-spin-dur, 3s) linear infinite;
+}
+
+[class*="anim-spin-"]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: -1;
+    background: var(--anim-inner-bg, #141418);
+}
+
+/* ── GRADIENT SPIN (comet with fade tail) ── */
+
+.anim-spin-gold::before {
+    background: conic-gradient(from var(--border-angle),
+            transparent 0deg, transparent 55deg,
+            #92610a 80deg, #d4a843 110deg, #f0cc5e 130deg,
+            #ffdf8b 140deg, #f0cc5e 150deg, #d4a843 170deg,
+            transparent 200deg, transparent 360deg);
+    --anim-spin-dur: 2.4s;
+}
+
+.anim-spin-rainbow::before {
+    background: conic-gradient(from var(--border-angle),
+            #f87171, #fbbf24, #4ade80, #60a5fa, #a78bfa, #f472b6, #f87171);
+    --anim-spin-dur: 3s;
+}
+
+.anim-spin-aurora::before {
+    background: conic-gradient(from var(--border-angle),
+            transparent 0deg, #7c4f05 35deg, #d4a843 65deg,
+            #7c3aed 130deg, #a78bfa 160deg, #c4b5fd 175deg,
+            #a78bfa 190deg, #7c3aed 220deg, #d4a843 285deg,
+            transparent 315deg, transparent 360deg);
+    --anim-spin-dur: 3.5s;
+}
+
+.anim-spin-danger::before {
+    background: conic-gradient(from var(--border-angle),
+            transparent 0deg, transparent 45deg,
+            #7f1d1d 75deg, #dc2626 105deg, #f87171 125deg,
+            #fca5a5 135deg, #f87171 145deg, #dc2626 165deg,
+            transparent 195deg, transparent 360deg);
+    --anim-spin-dur: 2s;
+}
+
+.anim-spin-success::before {
+    background: conic-gradient(from var(--border-angle),
+            transparent 0deg, transparent 45deg,
+            #14532d 75deg, #16a34a 105deg, #4ade80 130deg,
+            #86efac 140deg, #4ade80 150deg, #16a34a 170deg,
+            transparent 200deg, transparent 360deg);
+    --anim-spin-dur: 2.4s;
+}
+
+.anim-spin-info::before {
+    background: conic-gradient(from var(--border-angle),
+            transparent 0deg, transparent 45deg,
+            #1e3a5f 75deg, #2563eb 105deg, #60a5fa 130deg,
+            #93c5fd 140deg, #60a5fa 150deg, #2563eb 170deg,
+            transparent 200deg, transparent 360deg);
+    --anim-spin-dur: 2.4s;
+}
+
+.anim-spin-dual::before {
+    background: conic-gradient(from var(--border-angle),
+            transparent 0deg,
+            #92610a 25deg, #f0cc5e 45deg, #92610a 65deg,
+            transparent 95deg, transparent 155deg,
+            #5b21b6 180deg, #a78bfa 200deg, #c4b5fd 210deg,
+            #a78bfa 220deg, #5b21b6 240deg,
+            transparent 270deg, transparent 360deg);
+    --anim-spin-dur: 2.8s;
+}
+
+.anim-spin-neon::before {
+    background: conic-gradient(from var(--border-angle),
+            transparent 0deg, transparent 35deg,
+            #065f46 60deg, #4ade80 90deg,
+            #22d3ee 140deg, #60a5fa 175deg,
+            #22d3ee 210deg, #4ade80 250deg,
+            #065f46 275deg, transparent 300deg, transparent 360deg);
+    --anim-spin-dur: 2.2s;
+}
+
+/* ── PLAIN SPIN (solid arc, sharp edges) ── */
+
+.anim-spin-gold-plain::before {
+    background: conic-gradient(from var(--border-angle),
+            transparent 0deg, transparent 60deg,
+            #d4a843 85deg, #d4a843 275deg,
+            transparent 300deg, transparent 360deg);
+    --anim-spin-dur: 2.4s;
+}
+
+.anim-spin-rainbow-plain::before {
+    background: conic-gradient(from var(--border-angle),
+            #f87171 0deg, #fbbf24 60deg,
+            #4ade80 120deg, #60a5fa 180deg,
+            #a78bfa 240deg, #f87171 300deg, #f87171 360deg);
+    --anim-spin-dur: 3s;
+}
+
+.anim-spin-aurora-plain::before {
+    background: conic-gradient(from var(--border-angle),
+            transparent 0deg, transparent 50deg,
+            #d4a843 75deg, #d4a843 155deg,
+            #a78bfa 185deg, #a78bfa 275deg,
+            transparent 305deg, transparent 360deg);
+    --anim-spin-dur: 3.5s;
+}
+
+.anim-spin-danger-plain::before {
+    background: conic-gradient(from var(--border-angle),
+            transparent 0deg, transparent 60deg,
+            #dc2626 85deg, #dc2626 275deg,
+            transparent 300deg, transparent 360deg);
+    --anim-spin-dur: 2s;
+}
+
+.anim-spin-success-plain::before {
+    background: conic-gradient(from var(--border-angle),
+            transparent 0deg, transparent 60deg,
+            #4ade80 85deg, #4ade80 275deg,
+            transparent 300deg, transparent 360deg);
+    --anim-spin-dur: 2.4s;
+}
+
+.anim-spin-info-plain::before {
+    background: conic-gradient(from var(--border-angle),
+            transparent 0deg, transparent 60deg,
+            #60a5fa 85deg, #60a5fa 275deg,
+            transparent 300deg, transparent 360deg);
+    --anim-spin-dur: 2.4s;
+}
+
+.anim-spin-dual-plain::before {
+    background: conic-gradient(from var(--border-angle),
+            transparent 0deg,
+            #d4a843 30deg, #d4a843 90deg,
+            transparent 115deg, transparent 175deg,
+            #a78bfa 200deg, #a78bfa 270deg,
+            transparent 295deg, transparent 360deg);
+    --anim-spin-dur: 2.8s;
+}
+
+.anim-spin-neon-plain::before {
+    background: conic-gradient(from var(--border-angle),
+            transparent 0deg, transparent 45deg,
+            #22d3ee 70deg, #22d3ee 290deg,
+            transparent 315deg, transparent 360deg);
+    --anim-spin-dur: 2.2s;
+}
+
+@keyframes anim-conic-spin {
+    to {
+        --border-angle: 360deg;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════
+   BORDER PULSE
+   Works on any element with a border.
+   The element must already have a border set.
+════════════════════════════════════════════════════════════ */
+
+.anim-pulse-gold {
+    animation: anim-pulse-gold 2s ease-in-out infinite;
+}
+
+.anim-pulse-success {
+    animation: anim-pulse-success 2s ease-in-out infinite;
+}
+
+.anim-pulse-danger {
+    animation: anim-pulse-danger 1.8s ease-in-out infinite;
+}
+
+.anim-pulse-warning {
+    animation: anim-pulse-warning 2s ease-in-out infinite;
+}
+
+.anim-pulse-info {
+    animation: anim-pulse-info 2s ease-in-out infinite;
+}
+
+.anim-pulse-accent {
+    animation: anim-pulse-accent 2s ease-in-out infinite;
+}
+
+@keyframes anim-pulse-gold {
+
+    0%,
+    100% {
+        border-color: rgba(212, 168, 67, 0.35);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #f0cc5e;
+        box-shadow: 0 0 14px rgba(212, 168, 67, 0.28);
+    }
+}
+
+@keyframes anim-pulse-success {
+
+    0%,
+    100% {
+        border-color: rgba(74, 222, 128, 0.28);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #4ade80;
+        box-shadow: 0 0 14px rgba(74, 222, 128, 0.25);
+    }
+}
+
+@keyframes anim-pulse-danger {
+
+    0%,
+    100% {
+        border-color: rgba(248, 113, 113, 0.28);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #f87171;
+        box-shadow: 0 0 14px rgba(248, 113, 113, 0.25);
+    }
+}
+
+@keyframes anim-pulse-warning {
+
+    0%,
+    100% {
+        border-color: rgba(251, 191, 36, 0.28);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #fbbf24;
+        box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
+    }
+}
+
+@keyframes anim-pulse-info {
+
+    0%,
+    100% {
+        border-color: rgba(96, 165, 250, 0.28);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #60a5fa;
+        box-shadow: 0 0 14px rgba(96, 165, 250, 0.25);
+    }
+}
+
+@keyframes anim-pulse-accent {
+
+    0%,
+    100% {
+        border-color: rgba(212, 168, 67, 0.30);
+        box-shadow: none;
+    }
+
+    50% {
+        border-color: #f0cc5e;
+        box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.09);
+    }
+}
+
+/* ════════════════════════════════════════════════════════════
+   ENTRY ANIMATIONS — play once on mount
+════════════════════════════════════════════════════════════ */
+
+.anim-fade-in {
+    animation: anim-fade-in var(--dur-normal, 220ms) var(--ease-out, cubic-bezier(0, 0, 0.2, 1)) both;
+}
+
+.anim-slide-up {
+    animation: anim-slide-up var(--dur-normal, 220ms) var(--ease-snap, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.anim-slide-down {
+    animation: anim-slide-down var(--dur-normal, 220ms) var(--ease-snap, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.anim-slide-left {
+    animation: anim-slide-left var(--dur-normal, 220ms) var(--ease-snap, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.anim-slide-right {
+    animation: anim-slide-right var(--dur-normal, 220ms) var(--ease-snap, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.anim-pop {
+    animation: anim-pop var(--dur-normal, 220ms) var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+}
+
+.anim-pop-sm {
+    animation: anim-pop-sm var(--dur-fast, 140ms) var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+}
+
+@keyframes anim-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes anim-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes anim-slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes anim-slide-left {
+    from {
+        opacity: 0;
+        transform: translateX(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes anim-slide-right {
+    from {
+        opacity: 0;
+        transform: translateX(-14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes anim-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.88);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes anim-pop-sm {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* stagger helpers */
+.anim-delay-1 {
+    animation-delay: 60ms;
+}
+
+.anim-delay-2 {
+    animation-delay: 120ms;
+}
+
+.anim-delay-3 {
+    animation-delay: 180ms;
+}
+
+.anim-delay-4 {
+    animation-delay: 240ms;
+}
+
+.anim-delay-5 {
+    animation-delay: 300ms;
+}
+
+.anim-delay-6 {
+    animation-delay: 360ms;
+}
+
+/* ════════════════════════════════════════════════════════════
+   CONTINUOUS ANIMATIONS — loop infinitely
+════════════════════════════════════════════════════════════ */
+
+/* float / bob */
+.anim-float {
+    animation: anim-float 3.2s ease-in-out infinite;
+}
+
+.anim-float-sm {
+    animation: anim-float-sm 2.4s ease-in-out infinite;
+}
+
+.anim-float-lg {
+    animation: anim-float-lg 4s ease-in-out infinite;
+}
+
+@keyframes anim-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes anim-float-sm {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes anim-float-lg {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* bounce */
+.anim-bounce {
+    animation: anim-bounce 800ms cubic-bezier(0.34, 1.8, 0.64, 1) infinite;
+}
+
+@keyframes anim-bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* shake — run once on trigger (toggle class) */
+.anim-shake {
+    animation: anim-shake 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes anim-shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    15% {
+        transform: translateX(-6px);
+    }
+
+    30% {
+        transform: translateX(6px);
+    }
+
+    45% {
+        transform: translateX(-4px);
+    }
+
+    60% {
+        transform: translateX(4px);
+    }
+
+    75% {
+        transform: translateX(-2px);
+    }
+}
+
+/* wiggle */
+.anim-wiggle {
+    animation: anim-wiggle 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes anim-wiggle {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    20% {
+        transform: rotate(-8deg);
+    }
+
+    40% {
+        transform: rotate(8deg);
+    }
+
+    60% {
+        transform: rotate(-4deg);
+    }
+
+    80% {
+        transform: rotate(3deg);
+    }
+}
+
+/* spin */
+.anim-spin {
+    animation: anim-spin 700ms linear infinite;
+}
+
+.anim-spin-slow {
+    animation: anim-spin 2.4s linear infinite;
+}
+
+@keyframes anim-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* pulse opacity */
+.anim-pulse-opacity {
+    animation: anim-pulse-opacity 2s ease-in-out infinite;
+}
+
+@keyframes anim-pulse-opacity {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+}
+
+/* ping — radiating ring (wrapper needs position:relative) */
+.anim-ping {
+    position: relative;
+    display: inline-flex;
+}
+
+.anim-ping::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: 0.5;
+    animation: anim-ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes anim-ping {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════
+   DOT ANIMATIONS — for status indicators
+════════════════════════════════════════════════════════════ */
+
+.anim-dot-live {
+    animation: anim-dot-live 1.5s ease-in-out infinite;
+}
+
+.anim-dot-blink {
+    animation: anim-dot-blink 1s step-end infinite;
+}
+
+.anim-dot-ping {
+    position: relative;
+}
+
+.anim-dot-ping::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: inherit;
+    opacity: 0.5;
+    animation: anim-dot-ping 1.4s ease-out infinite;
+}
+
+@keyframes anim-dot-live {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.65);
+    }
+}
+
+@keyframes anim-dot-blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes anim-dot-ping {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════
+   SKELETON — loading placeholder
+════════════════════════════════════════════════════════════ */
+
+.anim-skeleton {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--r-sm, 10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.anim-skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%);
+    animation: anim-skeleton-sweep 1.6s ease-in-out infinite;
+}
+
+@keyframes anim-skeleton-sweep {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* ════════════════════════════════════════════════════════════
+   SHIMMER — sweep highlight on any surface
+════════════════════════════════════════════════════════════ */
+
+.anim-shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.anim-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.07) 50%, transparent 100%);
+    animation: anim-shimmer-sweep 1.8s ease-in-out infinite;
+}
+
+@keyframes anim-shimmer-sweep {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* ════════════════════════════════════════════════════════════
+   CURSOR — typewriter caret blink
+════════════════════════════════════════════════════════════ */
+
+.anim-cursor {
+    display: inline-block;
+    width: var(--cursor-width, 2px);
+    height: 1.1em;
+    background: var(--cursor-color, var(--gold, #d4a843));
+    vertical-align: text-bottom;
+    margin-left: 2px;
+    animation: anim-cursor-blink var(--cursor-duration, 800ms) step-end infinite;
+}
+
+@keyframes anim-cursor-blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════
+   REDUCED MOTION — always last
+════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+    [class*="anim-"] {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

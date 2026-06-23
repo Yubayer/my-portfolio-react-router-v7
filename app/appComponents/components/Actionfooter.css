@@ -1,0 +1,60 @@
+/* FILE: components/ActionFooter/ActionFooter.css */
+
+/* ── Sticky unsaved-changes bar (matches screenshot bottom bar) ─ */
+.pui-action-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 24px;
+    background: var(--bg-elevated);
+    border-top: 1px solid var(--border-subtle);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.35);
+    animation: pui-slide-up var(--motion-normal) ease;
+}
+
+/* Non-sticky (inline in page flow) */
+.pui-action-footer--inline {
+    position: static;
+    box-shadow: none;
+    border-top: 1px solid var(--border-subtle);
+    border-radius: 0 0 var(--r-lg) var(--r-lg);
+    animation: none;
+}
+
+/* ── Left: icon + message ───────────────────────────────────── */
+.pui-action-footer__left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.pui-action-footer__icon {
+    color: var(--accent);
+    flex-shrink: 0;
+    display: flex;
+}
+
+.pui-action-footer__message {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ── Right: action buttons ──────────────────────────────────── */
+.pui-action-footer__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
